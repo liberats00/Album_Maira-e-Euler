@@ -218,7 +218,7 @@
         <i class="fa-solid fa-heart text-[11px] text-rose-400"></i>
       </span>
       <div class="leading-tight">
-        <p class="font-display text-sm sm:text-base text-gold-200 tracking-wide">Euler &amp; Maíra</p>
+        <p class="font-display text-sm sm:text-base text-gold-200 tracking-wide">Euler & Maíra</p>
         <p class="text-[10px] sm:text-[11px] text-gold-300/75">Dezembro 2020 — 2026</p>
       </div>
     </div>
@@ -235,9 +235,9 @@
     </div>
   </header>
 
-  <!-- Área Principal do Livro (Adapta perfeitamente à altura da tela do celular) -->
+  <!-- Área Principal do Livro -->
   <main class="flex-1 min-h-0 w-full max-w-3xl mx-auto px-2.5 sm:px-5 py-1 flex items-center justify-center book-stage relative">
-    <!-- Seta Lateral Esquerda (Telas maiores) -->
+    <!-- Seta Lateral Esquerda -->
     <button onclick="prevPage()" id="side-prev-btn" aria-label="Página anterior"
       class="hidden md:flex absolute -left-11 z-30 w-10 h-10 rounded-full bg-burgundy-900/90 hover:bg-burgundy-800 text-gold-200 border border-gold-400/40 items-center justify-center shadow-xl transition disabled:opacity-25 disabled:pointer-events-none">
       <i class="fa-solid fa-chevron-left text-sm"></i>
@@ -250,7 +250,7 @@
       </div>
     </div>
 
-    <!-- Seta Lateral Direita (Telas maiores) -->
+    <!-- Seta Lateral Direita -->
     <button onclick="nextPage()" id="side-next-btn" aria-label="Próxima página"
       class="hidden md:flex absolute -right-11 z-30 w-10 h-10 rounded-full bg-burgundy-900/90 hover:bg-burgundy-800 text-gold-200 border border-gold-400/40 items-center justify-center shadow-xl transition disabled:opacity-25 disabled:pointer-events-none">
       <i class="fa-solid fa-chevron-right text-sm"></i>
@@ -273,8 +273,8 @@
           <span id="page-indicator-badge" class="text-[10px] uppercase tracking-widest text-gold-400 font-semibold block">
             Página 1 de 10
           </span>
-          <span id="page-indicator-title" class="font-display text-xs sm:text-sm text-gold-100 truncate block">
-            Capa • Euler &amp; Maíra
+          <span id="page-indicator-title" class="font-display text-xs sm:text-sm text-gold-200 truncate block" style="color: #F5E6C4;">
+            Capa • Euler & Maíra
           </span>
         </div>
 
@@ -308,11 +308,6 @@
   </div>
 
   <script>
-    /**
-     * DADOS DO ÁLBUM DE EULER & MAÍRA (2020 – 2026)
-     * Todas as 20 fotos carregadas diretamente da pasta relativa "fotos/"
-     * (fotos/01.jpg até fotos/20.jpg)
-     */
     const START_DATE_ISO = '2020-12-12T20:00:00';
 
     const ALBUM_CONTENT = {
@@ -441,13 +436,12 @@
     let isLetterOpen = false;
     let particlesEnabled = true;
 
-    // Fallback SVG caso alguma imagem falte durante testes
     function buildFallbackSvg(label) {
       const clean = (label || 'Euler & Maíra').replace(/[&<>'"]/g, '');
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="400" viewBox="0 0 500 400">
         <rect width="500" height="400" fill="#3b101b"/>
         <rect x="14" y="14" width="472" height="372" rx="10" fill="none" stroke="#d4af37" stroke-opacity="0.45" stroke-width="2"/>
-        <text x="250" y="190" text-anchor="middle" fill="#e6c989" font-family="Georgia, serif" font-size="20" font-style="italic">Euler &amp; Maíra</text>
+        <text x="250" y="190" text-anchor="middle" fill="#e6c989" font-family="Georgia, serif" font-size="20" font-style="italic">Euler & Maíra</text>
         <text x="250" y="222" text-anchor="middle" fill="#f5e6c4" font-family="sans-serif" font-size="13" opacity="0.85">${clean}</text>
       </svg>`;
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
@@ -456,15 +450,14 @@
     function escapeHtml(str) {
       if (!str) return '';
       return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>');
     }
 
-    // Polaroid responsiva com zoom ao tocar
     function renderPolaroid({ src, caption, rotation = '-2deg', aspectClass = 'aspect-[4/3]', extraClass = '', highlightRing = false }) {
       const fallbackUrl = buildFallbackSvg(caption);
-      const safeCapAttr = escapeHtml(caption || '').replace(/'/g, '&#39;');
+      const safeCapAttr = escapeHtml(caption || '').replace(/'/g, ''');
       return `
         <div onclick="openLightbox('${src}', '${safeCapAttr}')"
           class="polaroid relative rounded-sm cursor-zoom-in ${highlightRing ? 'ring-2 ring-gold-400 shadow-xl' : ''} ${extraClass}"
@@ -487,7 +480,6 @@
       `;
     }
 
-    // Lightbox
     function openLightbox(src, caption) {
       const modal = document.getElementById('lightbox-modal');
       const img = document.getElementById('lightbox-img');
@@ -508,9 +500,6 @@
       modal.classList.remove('flex');
     }
 
-    /**
-     * RENDERIZADOR DAS 10 PÁGINAS (100% RESPONSIVO PARA CELULAR)
-     */
     function getPageHTML(index) {
       switch (index) {
         // PÁGINA 1: CAPA DO ÁLBUM
@@ -546,7 +535,6 @@
                     ${escapeHtml(d.subtitle)}
                   </p>
 
-                  <!-- Foto de Destaque (Noivado - fotos/11.jpg) -->
                   <div onclick="openLightbox('${d.photo}', '${escapeHtml(d.photoCaption)}')"
                     class="relative p-1.5 sm:p-2 bg-gradient-to-br from-gold-300 via-gold-500 to-gold-300 rounded-xl shadow-2xl my-3 w-44 sm:w-60 cursor-zoom-in active:scale-95 transition">
                     <div class="relative aspect-square rounded-lg overflow-hidden bg-burgundy-950">
@@ -556,12 +544,10 @@
                     </div>
                   </div>
 
-                  <p
-                class="font-serif italic text-xs sm:text-base leading-relaxed px-2"
-                style="color: #FFF8EC; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);"
-              >
-                ${escapeHtml(d.descrição)}
-              </p>
+                  <p class="font-serif italic text-xs sm:text-base leading-relaxed px-2"
+                    style="color: #FFF8EC; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);">
+                    ${escapeHtml(d.description)}
+                  </p>
                 </div>
 
                 <div>
@@ -615,8 +601,8 @@
                   </div>
                 </div>
 
-                <div class="bg-white/70 border border-stone-200/90 rounded-xl p-3.5 sm:p-4 shadow-sm">
-                  <p class="text-xs sm:text-base text-stone-700 leading-relaxed">
+                <div class="bg-white/75 border border-stone-200/90 rounded-xl p-3.5 sm:p-4 shadow-sm">
+                  <p class="text-xs sm:text-base text-stone-800 leading-relaxed">
                     ${escapeHtml(d.story)}
                   </p>
                   <div class="mt-2.5 pt-2 border-t border-dashed border-stone-300 flex items-center justify-between text-[11px] sm:text-xs text-burgundy-800 font-semibold">
@@ -626,15 +612,15 @@
                 </div>
               </div>
 
-              <div class="flex items-center justify-between text-[11px] text-stone-500 pt-2 border-t border-stone-300/60 shrink-0">
-                <span class="italic font-serif">Euler &amp; Maíra • 2020 – 2026</span>
+              <div class="flex items-center justify-between text-[11px] text-stone-600 pt-2 border-t border-stone-300/60 shrink-0">
+                <span class="italic font-serif">Euler & Maíra • 2020 – 2026</span>
                 <span class="font-semibold text-burgundy-900">Página 02</span>
               </div>
             </div>
           `;
         }
 
-        // PÁGINA 3: 2021 — DE MÃOS DADAS (3 Fotos)
+        // PÁGINA 3: 2021 — DE MÃOS DADAS
         case 2: {
           const d = ALBUM_CONTENT.p2021;
           return `
@@ -652,7 +638,7 @@
               </div>
 
               <div class="my-3 space-y-3.5">
-                <p class="text-xs sm:text-base text-stone-700 leading-relaxed bg-white/65 border border-stone-200/80 rounded-xl p-3 sm:p-4">
+                <p class="text-xs sm:text-base text-stone-800 leading-relaxed bg-white/75 border border-stone-200/80 rounded-xl p-3 sm:p-4">
                   ${escapeHtml(d.story)}
                 </p>
 
@@ -687,8 +673,8 @@
                 </div>
               </div>
 
-              <div class="flex items-center justify-between text-[11px] text-stone-500 pt-2 border-t border-stone-300/60 shrink-0">
-                <span class="italic font-serif">Euler &amp; Maíra • 2020 – 2026</span>
+              <div class="flex items-center justify-between text-[11px] text-stone-600 pt-2 border-t border-stone-300/60 shrink-0">
+                <span class="italic font-serif">Euler & Maíra • 2020 – 2026</span>
                 <span class="font-semibold text-burgundy-900">Página 03</span>
               </div>
             </div>
@@ -712,49 +698,47 @@
                 <span class="font-script text-2xl sm:text-4xl text-burgundy-700/35">2022</span>
               </div>
 
-              <div class="my-3 flex flex-col gap-4">
-                <div class="grid grid-cols-2 gap-3 sm:gap-5 px-1">
-                  ${renderPolaroid({
-                    src: d.photo1,
-                    caption: d.caption1,
-                    rotation: '-2deg',
-                    aspectClass: 'aspect-[3/4]'
-                  })}
-                  <div class="mt-2 sm:mt-4">
+              <div class="my-3 space-y-3.5">
+                <p class="text-xs sm:text-base text-stone-800 leading-relaxed bg-white/75 border border-stone-200/80 rounded-xl p-3 sm:p-4">
+                  ${escapeHtml(d.story)}
+                </p>
+
+                <div class="grid grid-cols-2 gap-3 sm:gap-5 px-1 pt-1">
+                  <div class="relative">
+                    <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 -rotate-2"></div>
+                    ${renderPolaroid({
+                      src: d.photo1,
+                      caption: d.caption1,
+                      rotation: '-2deg',
+                      aspectClass: 'aspect-[4/3]'
+                    })}
+                  </div>
+                  <div class="relative">
+                    <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 rotate-2 bg-rose-300/50"></div>
                     ${renderPolaroid({
                       src: d.photo2,
                       caption: d.caption2,
-                      rotation: '2.5deg',
-                      aspectClass: 'aspect-[3/4]'
+                      rotation: '2deg',
+                      aspectClass: 'aspect-[4/3]'
                     })}
                   </div>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
-                  <p class="sm:col-span-7 text-xs sm:text-base text-stone-700 leading-relaxed bg-white/65 border border-stone-200 rounded-xl p-3.5">
-                    ${escapeHtml(d.story)}
-                  </p>
-                  <div class="sm:col-span-5 relative bg-[#fff6b3] border border-amber-300/80 p-3.5 rounded-sm shadow-md -rotate-1">
-                    <div class="washi-tape -top-2.5 left-1/2 -translate-x-1/2 rotate-2 bg-rose-300/60"></div>
-                    <p class="font-hand font-bold text-base sm:text-lg text-burgundy-900 mb-0.5">
-                      ${escapeHtml(d.noteTitle)}
-                    </p>
-                    <p class="font-hand text-lg sm:text-xl text-stone-800 leading-snug">
-                      ${escapeHtml(d.noteText)}
-                    </p>
-                  </div>
+                <div class="bg-amber-100/70 border border-amber-300/80 rounded-xl p-3 sm:p-3.5 text-center shadow-sm">
+                  <p class="font-display text-xs sm:text-sm font-bold text-burgundy-900">${escapeHtml(d.noteTitle)}</p>
+                  <p class="font-serif italic text-sm sm:text-lg text-stone-800 mt-0.5">${escapeHtml(d.noteText)}</p>
                 </div>
               </div>
 
-              <div class="flex items-center justify-between text-[11px] text-stone-500 pt-2 border-t border-stone-300/60 shrink-0">
-                <span class="italic font-serif">Euler &amp; Maíra • 2020 – 2026</span>
+              <div class="flex items-center justify-between text-[11px] text-stone-600 pt-2 border-t border-stone-300/60 shrink-0">
+                <span class="italic font-serif">Euler & Maíra • 2020 – 2026</span>
                 <span class="font-semibold text-burgundy-900">Página 04</span>
               </div>
             </div>
           `;
         }
 
-        // PÁGINA 5: 2023 — VITÓRIAS E HORIZONTE (3 Fotos)
+        // PÁGINA 5: 2023 — VITÓRIAS E HORIZONTE
         case 4: {
           const d = ALBUM_CONTENT.p2023;
           return `
@@ -772,6 +756,10 @@
               </div>
 
               <div class="my-3 space-y-3.5">
+                <p class="text-xs sm:text-base text-stone-800 leading-relaxed bg-white/75 border border-stone-200/80 rounded-xl p-3 sm:p-4">
+                  ${escapeHtml(d.story)}
+                </p>
+
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 px-1 pt-1">
                   <div class="relative">
                     <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 -rotate-2"></div>
@@ -779,7 +767,8 @@
                       src: d.photo1,
                       caption: d.caption1,
                       rotation: '-2deg',
-                      aspectClass: 'aspect-square'
+                      aspectClass: 'aspect-square',
+                      highlightRing: true
                     })}
                   </div>
                   <div class="relative">
@@ -802,83 +791,78 @@
                   </div>
                 </div>
 
-                <div class="bg-white/75 border border-stone-200 rounded-xl p-3.5 text-center shadow-sm">
-                  <p class="text-xs sm:text-base text-stone-700 leading-relaxed mb-2">
-                    ${escapeHtml(d.story)}
-                  </p>
-                  <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-burgundy-800/10 text-burgundy-900 font-serif italic font-semibold text-xs sm:text-sm">
-                    <i class="fa-solid fa-graduation-cap text-burgundy-700"></i>
-                    <span>${escapeHtml(d.highlight)}</span>
-                  </div>
-                </div>
+                <p class="text-center font-serif italic text-sm sm:text-lg text-burgundy-900 font-semibold">
+                  “${escapeHtml(d.highlight)}”
+                </p>
               </div>
 
-              <div class="flex items-center justify-between text-[11px] text-stone-500 pt-2 border-t border-stone-300/60 shrink-0">
-                <span class="italic font-serif">Euler &amp; Maíra • 2020 – 2026</span>
+              <div class="flex items-center justify-between text-[11px] text-stone-600 pt-2 border-t border-stone-300/60 shrink-0">
+                <span class="italic font-serif">Euler & Maíra • 2020 – 2026</span>
                 <span class="font-semibold text-burgundy-900">Página 05</span>
               </div>
             </div>
           `;
         }
 
-        // PÁGINA 6: JANEIRO DE 2024 — O NOSSO NOIVADO (Destaque com selo dourado + 2 fotos)
+        // PÁGINA 6: JANEIRO DE 2024 — O NOSSO NOIVADO
         case 5: {
           const d = ALBUM_CONTENT.p2024;
           return `
-            <div class="paper-texture w-full h-full p-4 sm:p-7 flex flex-col justify-between overflow-y-auto page-scroll">
-              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-300/80 pb-2.5 shrink-0">
+            <div class="paper-texture w-full h-full p-4 sm:p-7 flex flex-col justify-between overflow-y-auto page-scroll border-2 border-gold-400/50">
+              <div class="flex items-center justify-between border-b border-gold-500/40 pb-2.5 shrink-0">
                 <div>
-                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-gradient-to-r from-burgundy-900 to-burgundy-700 text-gold-200 border border-gold-400/50 font-display text-[10px] sm:text-xs tracking-widest font-bold mb-1">
-                    MARCO ESPECIAL • ${escapeHtml(d.year)}
+                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-gradient-to-r from-burgundy-900 to-burgundy-700 text-gold-200 font-display text-[10px] sm:text-xs tracking-widest font-bold mb-1 border border-gold-400/40">
+                    CAPÍTULO V • ${escapeHtml(d.badge)}
                   </span>
-                  <h2 class="font-display text-xl sm:text-3xl font-bold text-burgundy-900">
-                    ${escapeHtml(d.title)}
+                  <h2 class="font-display text-xl sm:text-3xl font-bold text-burgundy-900 flex items-center gap-2">
+                    <span>${escapeHtml(d.title)}</span>
+                    <i class="fa-solid fa-ring text-gold-600 text-base sm:text-xl"></i>
                   </h2>
                 </div>
+                <span class="font-script text-2xl sm:text-4xl text-gold-600/55">2024</span>
+              </div>
 
-                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 text-burgundy-950 font-display font-bold text-[11px] sm:text-xs shadow-md">
-                  <i class="fa-solid fa-ring"></i>
-                  <span>${escapeHtml(d.badge)}</span>
+              <div class="my-3 space-y-3.5">
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-center">
+                  <div class="sm:col-span-5 max-w-[230px] sm:max-w-none mx-auto w-full relative pt-1">
+                    <div class="washi-tape -top-1.5 left-1/2 -translate-x-1/2 -rotate-2 bg-amber-300/80"></div>
+                    ${renderPolaroid({
+                      src: d.photoMain,
+                      caption: d.captionMain,
+                      rotation: '-1.5deg',
+                      aspectClass: 'aspect-square',
+                      highlightRing: true
+                    })}
+                  </div>
+                  <div class="sm:col-span-7 bg-white/80 border border-gold-400/40 rounded-xl p-3.5 sm:p-4 shadow-sm">
+                    <p class="text-xs sm:text-base text-stone-800 leading-relaxed">
+                      ${escapeHtml(d.story)}
+                    </p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 sm:gap-5 px-1 pt-1">
+                  <div class="relative">
+                    ${renderPolaroid({
+                      src: d.photo2,
+                      caption: d.caption2,
+                      rotation: '-2deg',
+                      aspectClass: 'aspect-[4/3]'
+                    })}
+                  </div>
+                  <div class="relative">
+                    ${renderPolaroid({
+                      src: d.photo3,
+                      caption: d.caption3,
+                      rotation: '2deg',
+                      aspectClass: 'aspect-[4/3]'
+                    })}
+                  </div>
                 </div>
               </div>
 
-              <div class="my-3 flex flex-col gap-3.5">
-                <!-- Destaque Principal: Foto do Noivado (fotos/11.jpg) -->
-                <div class="max-w-[230px] sm:max-w-[260px] mx-auto w-full relative pt-1">
-                  <div class="washi-tape -top-1.5 left-1/2 -translate-x-1/2 -rotate-2 bg-gold-300/85"></div>
-                  ${renderPolaroid({
-                    src: d.photoMain,
-                    caption: d.captionMain,
-                    rotation: '-1deg',
-                    aspectClass: 'aspect-square',
-                    highlightRing: true
-                  })}
-                </div>
-
-                <div class="bg-white/80 border-l-4 border-gold-500 p-3 sm:p-4 rounded-r-xl shadow-sm">
-                  <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
-                    ${escapeHtml(d.story)}
-                  </p>
-                </div>
-
-                <div class="grid grid-cols-2 gap-3 px-1">
-                  ${renderPolaroid({
-                    src: d.photo2,
-                    caption: d.caption2,
-                    rotation: '1.5deg',
-                    aspectClass: 'aspect-[4/3]'
-                  })}
-                  ${renderPolaroid({
-                    src: d.photo3,
-                    caption: d.caption3,
-                    rotation: '-1.5deg',
-                    aspectClass: 'aspect-[4/3]'
-                  })}
-                </div>
-              </div>
-
-              <div class="flex items-center justify-between text-[11px] text-stone-500 pt-2 border-t border-stone-300/60 shrink-0">
-                <span class="italic font-serif">Euler &amp; Maíra • Noivos desde Janeiro de 2024</span>
+              <div class="flex items-center justify-between text-[11px] text-stone-600 pt-2 border-t border-stone-300/60 shrink-0">
+                <span class="italic font-serif">Euler & Maíra • 2020 – 2026</span>
                 <span class="font-semibold text-burgundy-900">Página 06</span>
               </div>
             </div>
@@ -902,213 +886,161 @@
                 <span class="font-script text-2xl sm:text-4xl text-burgundy-700/35">2025</span>
               </div>
 
-              <div class="my-3 flex flex-col gap-4">
+              <div class="my-3 space-y-3.5">
+                <p class="text-xs sm:text-base text-stone-800 leading-relaxed bg-white/75 border border-stone-200/80 rounded-xl p-3 sm:p-4">
+                  ${escapeHtml(d.story)}
+                </p>
+
                 <div class="grid grid-cols-2 gap-3 sm:gap-5 px-1 pt-1">
                   <div class="relative">
-                    <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 -rotate-3"></div>
+                    <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 -rotate-2"></div>
                     ${renderPolaroid({
                       src: d.photo1,
                       caption: d.caption1,
                       rotation: '-2deg',
-                      aspectClass: 'aspect-[3/4]'
+                      aspectClass: 'aspect-[4/3]'
                     })}
                   </div>
-                  <div class="relative mt-2 sm:mt-4">
-                    <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 rotate-3"></div>
+                  <div class="relative">
+                    <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 rotate-2"></div>
                     ${renderPolaroid({
                       src: d.photo2,
                       caption: d.caption2,
                       rotation: '2deg',
-                      aspectClass: 'aspect-[3/4]'
+                      aspectClass: 'aspect-[4/3]'
                     })}
                   </div>
                 </div>
 
-                <div class="space-y-2.5">
-                  <div class="bg-white/75 border-l-4 border-gold-500 p-3.5 rounded-r-xl shadow-sm">
-                    <p class="text-xs sm:text-base text-stone-700 leading-relaxed">
-                      ${escapeHtml(d.story)}
-                    </p>
-                  </div>
-                  <div class="flex items-center gap-2 bg-amber-100/80 border border-amber-300/80 rounded-xl px-3.5 py-2.5">
-                    <i class="fa-solid fa-sun text-gold-600 text-sm"></i>
-                    <p class="font-hand text-lg sm:text-xl text-burgundy-950 leading-tight">
-                      ${escapeHtml(d.milestone)}
-                    </p>
-                  </div>
+                <div class="bg-burgundy-900 text-gold-200 rounded-xl p-3 text-center shadow">
+                  <p class="font-serif italic text-sm sm:text-base">${escapeHtml(d.milestone)}</p>
                 </div>
               </div>
 
-              <div class="flex items-center justify-between text-[11px] text-stone-500 pt-2 border-t border-stone-300/60 shrink-0">
-                <span class="italic font-serif">Euler &amp; Maíra • 2020 – 2026</span>
+              <div class="flex items-center justify-between text-[11px] text-stone-600 pt-2 border-t border-stone-300/60 shrink-0">
+                <span class="italic font-serif">Euler & Maíra • 2020 – 2026</span>
                 <span class="font-semibold text-burgundy-900">Página 07</span>
               </div>
             </div>
           `;
         }
 
-        // PÁGINA 8: 2026 — O ANO DE CONQUISTAS (Contador em tempo real + 5 Fotos)
+        // PÁGINA 8: 2026 — O ANO DE CONQUISTAS + CONTADOR AO VIVO
         case 7: {
           const d = ALBUM_CONTENT.p2026;
           return `
             <div class="paper-texture w-full h-full p-4 sm:p-7 flex flex-col justify-between overflow-y-auto page-scroll">
               <div class="flex items-center justify-between border-b border-stone-300/80 pb-2 shrink-0">
                 <div>
-                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-gradient-to-r from-burgundy-800 to-burgundy-700 text-gold-200 font-display text-[10px] sm:text-xs tracking-widest font-bold mb-0.5">
+                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-burgundy-800 text-gold-200 font-display text-[10px] sm:text-xs tracking-widest font-bold mb-1">
                     CAPÍTULO VII • ${escapeHtml(d.year)}
                   </span>
                   <h2 class="font-display text-xl sm:text-3xl font-bold text-burgundy-900">
                     ${escapeHtml(d.title)}
                   </h2>
                 </div>
-                <span class="font-script text-2xl sm:text-4xl text-gold-600/60">2026</span>
+                <span class="font-script text-2xl sm:text-4xl text-burgundy-700/35">2026</span>
               </div>
 
-              <!-- Contador em Tempo Real desde Dezembro de 2020 -->
-              <div class="bg-gradient-to-br from-burgundy-950 via-burgundy-900 to-burgundy-800 text-gold-100 rounded-xl p-2.5 sm:p-3.5 shadow-lg border border-gold-400/40 my-2.5 shrink-0">
-                <div class="flex items-center justify-between mb-1.5">
-                  <span class="text-[10px] sm:text-xs uppercase tracking-[0.16em] text-gold-300 font-semibold flex items-center gap-1.5">
-                    <i class="fa-regular fa-clock text-gold-400"></i>
-                    Caminhando juntos há:
-                  </span>
-                  <span class="text-[10px] text-gold-200/80">Desde Dez/2020</span>
-                </div>
+              <div class="my-2.5 space-y-3">
+                <p class="text-xs sm:text-sm text-stone-800 leading-relaxed bg-white/75 border border-stone-200/80 rounded-xl p-3">
+                  ${escapeHtml(d.story)}
+                </p>
 
-                <div class="grid grid-cols-5 gap-1.5 sm:gap-2 text-center">
-                  <div class="bg-black/30 border border-gold-400/25 rounded-lg py-1 px-1">
-                    <span id="cnt-years" class="font-display text-base sm:text-2xl font-bold text-gold-300 block">6</span>
-                    <span class="text-[9px] sm:text-[10px] uppercase tracking-wider text-gold-100/75">Anos</span>
-                  </div>
-                  <div class="bg-black/30 border border-gold-400/25 rounded-lg py-1 px-1">
-                    <span id="cnt-months" class="font-display text-base sm:text-2xl font-bold text-gold-300 block">0</span>
-                    <span class="text-[9px] sm:text-[10px] uppercase tracking-wider text-gold-100/75">Meses</span>
-                  </div>
-                  <div class="bg-black/30 border border-gold-400/25 rounded-lg py-1 px-1">
-                    <span id="cnt-days" class="font-display text-base sm:text-2xl font-bold text-gold-300 block">0</span>
-                    <span class="text-[9px] sm:text-[10px] uppercase tracking-wider text-gold-100/75">Dias</span>
-                  </div>
-                  <div class="bg-black/30 border border-gold-400/25 rounded-lg py-1 px-1">
-                    <span id="cnt-hours" class="font-display text-base sm:text-2xl font-bold text-gold-300 block">00</span>
-                    <span class="text-[9px] sm:text-[10px] uppercase tracking-wider text-gold-100/75">Horas</span>
-                  </div>
-                  <div class="bg-black/30 border border-gold-400/25 rounded-lg py-1 px-1">
-                    <span id="cnt-minutes" class="font-display text-base sm:text-2xl font-bold text-gold-300 block">00</span>
-                    <span class="text-[9px] sm:text-[10px] uppercase tracking-wider text-gold-100/75">Min</span>
-                  </div>
-                </div>
-              </div>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3.5 px-0.5 pt-1">
+                  ${renderPolaroid({ src: d.photo1, caption: d.caption1, rotation: '-1.5deg', aspectClass: 'aspect-square', highlightRing: true })}
+                  ${renderPolaroid({ src: d.photo2, caption: d.caption2, rotation: '1.5deg', aspectClass: 'aspect-square' })}
+                  ${renderPolaroid({ src: d.photo3, caption: d.caption3, rotation: '-1.5deg', aspectClass: 'aspect-square' })}
+                  ${renderPolaroid({ src: d.photo4, caption: d.caption4, rotation: '1.5deg', aspectClass: 'aspect-square' })}
+                  ${renderPolaroid({ src: d.photo5, caption: d.caption5, rotation: '-1deg', aspectClass: 'aspect-square' })}
 
-              <p class="text-xs sm:text-sm text-stone-700 leading-relaxed mb-2.5">
-                ${escapeHtml(d.story)}
-              </p>
-
-              <!-- Galeria Responsiva com as 5 Conquistas de 2026 -->
-              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 px-0.5 pb-2">
-                ${renderPolaroid({
-                  src: d.photo1,
-                  caption: d.caption1,
-                  rotation: '-1.5deg',
-                  aspectClass: 'aspect-square',
-                  extraClass: '!p-1.5 !pb-4'
-                })}
-                ${renderPolaroid({
-                  src: d.photo2,
-                  caption: d.caption2,
-                  rotation: '1.5deg',
-                  aspectClass: 'aspect-square',
-                  extraClass: '!p-1.5 !pb-4'
-                })}
-                ${renderPolaroid({
-                  src: d.photo3,
-                  caption: d.caption3,
-                  rotation: '-1deg',
-                  aspectClass: 'aspect-square',
-                  extraClass: '!p-1.5 !pb-4'
-                })}
-                ${renderPolaroid({
-                  src: d.photo4,
-                  caption: d.caption4,
-                  rotation: '1.5deg',
-                  aspectClass: 'aspect-square',
-                  extraClass: '!p-1.5 !pb-4'
-                })}
-                <div class="col-span-2 sm:col-span-2 max-w-[190px] sm:max-w-[210px] mx-auto w-full">
-                  ${renderPolaroid({
-                    src: d.photo5,
-                    caption: d.caption5,
-                    rotation: '-1.5deg',
-                    aspectClass: 'aspect-square',
-                    extraClass: '!p-1.5 !pb-4'
-                  })}
+                  <!-- Contador em Tempo Real -->
+                  <div class="bg-burgundy-900 text-gold-200 rounded-md p-2.5 sm:p-3 flex flex-col justify-center items-center text-center shadow-lg border border-gold-400/40">
+                    <span class="text-[9px] sm:text-[10px] uppercase tracking-widest text-gold-300/85 mb-1">Juntos Desde Dez/2020</span>
+                    <div class="grid grid-cols-3 gap-1 w-full text-center">
+                      <div class="bg-burgundy-950/80 rounded p-1">
+                        <span id="cnt-years" class="font-display text-sm sm:text-lg font-bold text-gold-300 block leading-none">0</span>
+                        <span class="text-[9px] text-gold-200/75">anos</span>
+                      </div>
+                      <div class="bg-burgundy-950/80 rounded p-1">
+                        <span id="cnt-months" class="font-display text-sm sm:text-lg font-bold text-gold-300 block leading-none">0</span>
+                        <span class="text-[9px] text-gold-200/75">meses</span>
+                      </div>
+                      <div class="bg-burgundy-950/80 rounded p-1">
+                        <span id="cnt-days" class="font-display text-sm sm:text-lg font-bold text-gold-300 block leading-none">0</span>
+                        <span class="text-[9px] text-gold-200/75">dias</span>
+                      </div>
+                    </div>
+                    <p class="text-[10px] text-gold-300/90 mt-1.5 font-mono">
+                      <span id="cnt-hours">00</span>h <span id="cnt-minutes">00</span>m
+                    </p>
+                  </div>
                 </div>
               </div>
 
-              <div class="flex items-center justify-between text-[11px] text-stone-500 pt-2 border-t border-stone-300/60 shrink-0">
-                <span class="italic font-serif">Euler &amp; Maíra • Ano de Conquistas</span>
+              <div class="flex items-center justify-between text-[11px] text-stone-600 pt-2 border-t border-stone-300/60 shrink-0">
+                <span class="italic font-serif">Euler & Maíra • 2020 – 2026</span>
                 <span class="font-semibold text-burgundy-900">Página 08</span>
               </div>
             </div>
           `;
         }
 
-        // PÁGINA 9: CARTA PARA MAÍRA (Envelope Lacrado Interativo)
+        // PÁGINA 9: CARTA INTERATIVA PARA MAÍRA
         case 8: {
           const d = ALBUM_CONTENT.letter;
+          if (!isLetterOpen) {
+            return `
+              <div class="paper-texture w-full h-full p-4 sm:p-8 flex flex-col items-center justify-between text-center overflow-y-auto page-scroll">
+                <div class="w-full flex items-center justify-between border-b border-stone-300/80 pb-2">
+                  <span class="text-xs font-display uppercase tracking-widest text-burgundy-800 font-bold">Capítulo VIII • Carta</span>
+                  <span class="font-script text-2xl sm:text-3xl text-burgundy-700/40">Para Você</span>
+                </div>
+
+                <div class="my-auto py-4 flex flex-col items-center max-w-md w-full">
+                  <h2 class="font-display text-2xl sm:text-3xl font-bold text-burgundy-900 mb-1">
+                    ${escapeHtml(d.title)}
+                  </h2>
+                  <p class="text-xs sm:text-sm text-stone-600 mb-6">${escapeHtml(d.subtitle)}</p>
+
+                  <button onclick="openLetterEnvelope()"
+                    class="group relative w-64 sm:w-72 h-40 sm:h-44 rounded-xl bg-gradient-to-br from-paper-light to-paper-warm border-2 border-gold-500/50 shadow-2xl flex flex-col items-center justify-center active:scale-95 transition">
+                    <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold-400 to-gold-600 text-burgundy-950 flex items-center justify-center shadow-lg border-2 border-gold-200">
+                      <i class="fa-solid fa-heart text-lg"></i>
+                    </div>
+                    <span class="font-hand text-xl sm:text-2xl text-burgundy-900 mt-3 font-semibold">
+                      Abrir Carta de Amor
+                    </span>
+                  </button>
+                </div>
+
+                <div class="w-full flex items-center justify-between text-[11px] text-stone-600 pt-2 border-t border-stone-300/60">
+                  <span class="italic font-serif">Euler & Maíra • 2020 – 2026</span>
+                  <span class="font-semibold text-burgundy-900">Página 09</span>
+                </div>
+              </div>
+            `;
+          }
+
+          const paragraphs = d.body.split('\n\n').map(p => `<p class="mb-3 last:mb-0">${escapeHtml(p)}</p>`).join('');
           return `
             <div class="paper-texture w-full h-full p-4 sm:p-7 flex flex-col justify-between overflow-y-auto page-scroll">
-              <div class="text-center border-b border-stone-300/80 pb-2.5 shrink-0">
-                <span class="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-burgundy-700 font-semibold">Para Guardar no Coração</span>
-                <h2 class="font-display text-xl sm:text-3xl font-bold text-burgundy-900 mt-0.5">
-                  ${escapeHtml(d.title)}
-                </h2>
+              <div class="flex items-center justify-between border-b border-stone-300/80 pb-2 shrink-0">
+                <h2 class="font-display text-lg sm:text-2xl font-bold text-burgundy-900">${escapeHtml(d.title)}</h2>
+                <button onclick="closeLetterEnvelope()"
+                  class="text-xs px-3 py-1 rounded-full bg-burgundy-800 text-gold-200 active:scale-95 transition">
+                  Fechar envelope
+                </button>
               </div>
 
-              <div class="flex-1 flex flex-col items-center justify-center my-3">
-                ${!isLetterOpen ? `
-                  <div onclick="openLetterEnvelope()"
-                    class="cursor-pointer w-full max-w-sm aspect-[16/10] bg-gradient-to-br from-[#efe3cf] to-[#decab0] rounded-xl border-2 border-gold-500/55 shadow-2xl relative overflow-hidden flex flex-col items-center justify-center active:scale-95 transition">
-                    <div class="absolute top-0 left-0 right-0 h-1/2 bg-gradient-to-b from-[#e4d3b8] to-[#d6c0a1] border-b border-stone-400/40"
-                      style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
-
-                    <div class="relative z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-burgundy-700 via-burgundy-800 to-burgundy-950 border-4 border-gold-400/80 shadow-xl flex items-center justify-center text-gold-300">
-                      <i class="fa-solid fa-heart text-2xl sm:text-3xl animate-pulse"></i>
-                    </div>
-
-                    <p class="relative z-10 mt-3.5 font-hand text-xl sm:text-2xl text-burgundy-900 font-semibold px-3 text-center">
-                      ${escapeHtml(d.subtitle)}
-                    </p>
-                  </div>
-                ` : `
-                  <div class="w-full max-w-lg bg-[#fffdf8] border border-gold-400/60 rounded-xl p-4 sm:p-7 shadow-xl relative animate-[flipNextIn_0.4s_ease_forwards]">
-                    <button type="button" onclick="closeLetterEnvelope()"
-                      class="absolute top-2.5 right-2.5 text-[11px] text-stone-500 hover:text-burgundy-800 px-2 py-1 rounded-lg border border-stone-200 transition">
-                      <i class="fa-solid fa-envelope mr-1"></i> Fechar
-                    </button>
-
-                    <div class="flex items-center gap-1.5 text-burgundy-800/65 mb-2">
-                      <i class="fa-solid fa-feather-pointed text-xs"></i>
-                      <span class="text-[10px] uppercase tracking-widest">Dezembro 2020 — 2026</span>
-                    </div>
-
-                    <p class="font-script text-2xl sm:text-3xl text-burgundy-900 mb-2.5">
-                      ${escapeHtml(d.salutation)}
-                    </p>
-
-                    <p class="font-serif text-sm sm:text-lg text-stone-800 leading-relaxed whitespace-pre-line">
-                      ${escapeHtml(d.body)}
-                    </p>
-
-                    <div class="mt-5 pt-2.5 border-t border-dashed border-stone-300 text-right">
-                      <p class="font-script text-2xl sm:text-3xl text-burgundy-800">
-                        ${escapeHtml(d.signature)}
-                      </p>
-                    </div>
-                  </div>
-                `}
+              <div class="my-3 bg-white/85 border border-stone-300/80 rounded-xl p-4 sm:p-6 shadow-sm text-stone-800 leading-relaxed text-xs sm:text-base">
+                <p class="font-script text-2xl sm:text-3xl text-burgundy-900 mb-3">${escapeHtml(d.salutation)}</p>
+                ${paragraphs}
+                <p class="font-script text-xl sm:text-2xl text-burgundy-900 text-right mt-4">${escapeHtml(d.signature)}</p>
               </div>
 
-              <div class="flex items-center justify-between text-[11px] text-stone-500 pt-2 border-t border-stone-300/60 shrink-0">
-                <span class="italic font-serif">Euler &amp; Maíra • 2020 – 2026</span>
+              <div class="flex items-center justify-between text-[11px] text-stone-600 pt-2 border-t border-stone-300/60 shrink-0">
+                <span class="italic font-serif">Euler & Maíra • 2020 – 2026</span>
                 <span class="font-semibold text-burgundy-900">Página 09</span>
               </div>
             </div>
@@ -1124,7 +1056,7 @@
 
               <div class="w-full flex-1 border border-gold-400/45 rounded-xl p-4 sm:p-6 flex flex-col items-center justify-between relative">
                 <div class="mt-0.5">
-                  <span class="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-gold-300/85 block mb-1">
+                  <span class="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-gold-300/90 block mb-1">
                     ${escapeHtml(d.subtitle)}
                   </span>
                   <h2 class="font-display text-2xl sm:text-4xl font-bold text-gold-200 flex items-center justify-center gap-2">
@@ -1143,7 +1075,7 @@
 
                 <blockquote
                   class="font-serif italic text-sm sm:text-xl max-w-lg mx-auto leading-relaxed px-2"
-                  style="color: #FFF8EC; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);"
+                  style="color: #FFF8EC; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);"
                 >
                   ${escapeHtml(d.quote)}
                 </blockquote>
@@ -1156,7 +1088,7 @@
                   </button>
                 </div>
 
-                <p class="text-[10px] sm:text-[11px] text-gold-300/75 tracking-widest uppercase mt-2">
+                <p class="text-[10px] sm:text-[11px] text-gold-300/85 tracking-widest uppercase mt-2">
                   ${escapeHtml(d.footerNote)} • 10 / 10
                 </p>
               </div>
@@ -1167,7 +1099,7 @@
     }
 
     /**
-- NAVEGAÇÃO ENTRE PÁGINAS COM ANIMAÇÃO
+     * NAVEGAÇÃO ENTRE PÁGINAS COM ANIMAÇÃO
      */
     function renderPage(direction = null) {
       const viewport = document.getElementById('page-viewport');
@@ -1227,7 +1159,7 @@
       document.getElementById('page-indicator-badge').textContent = `Página ${meta.num} de ${PAGE_META.length}`;
       const titleEl = document.getElementById('page-indicator-title');
       titleEl.textContent = meta.title;
-      titleEl.style.color = '#E8D5B7';
+      titleEl.style.color = '#F5E6C4';
 
       const isFirst = currentPage === 0;
       const isLast = currentPage === PAGE_META.length - 1;
@@ -1245,7 +1177,7 @@
             class="px-2.5 py-1 rounded-full text-[11px] font-medium whitespace-nowrap transition shrink-0 ${
               active
                 ? 'bg-gold-400 text-burgundy-950 font-bold shadow'
-                : 'text-gold-200/75 active:bg-burgundy-800'
+                : 'text-gold-200/80 active:bg-burgundy-800'
             }">
             ${p.short}
           </button>
@@ -1257,3 +1189,120 @@
         activePill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
       }
     }
+
+    /**
+     * ENVELOPE INTERATIVO (PÁGINA 9)
+     */
+    function openLetterEnvelope() {
+      isLetterOpen = true;
+      renderPage();
+    }
+
+    function closeLetterEnvelope() {
+      isLetterOpen = false;
+      renderPage();
+    }
+
+    /**
+     * CONTADOR EM TEMPO REAL DESDE DEZEMBRO DE 2020 (PÁGINA 8)
+     */
+    function updateLiveCounter() {
+      const yearsEl = document.getElementById('cnt-years');
+      if (!yearsEl) return;
+
+      const start = new Date(START_DATE_ISO);
+      const now = new Date();
+
+      if (isNaN(start.getTime()) || now < start) return;
+
+      let years = now.getFullYear() - start.getFullYear();
+      let months = now.getMonth() - start.getMonth();
+      let days = now.getDate() - start.getDate();
+      let hours = now.getHours() - start.getHours();
+      let minutes = now.getMinutes() - start.getMinutes();
+
+      if (minutes < 0) { minutes += 60; hours--; }
+      if (hours < 0) { hours += 24; days--; }
+      if (days < 0) {
+        const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+        days += prevMonth.getDate();
+        months--;
+      }
+      if (months < 0) { months += 12; years--; }
+
+      yearsEl.textContent = Math.max(0, years);
+      document.getElementById('cnt-months').textContent = Math.max(0, months);
+      document.getElementById('cnt-days').textContent = Math.max(0, days);
+      document.getElementById('cnt-hours').textContent = String(Math.max(0, hours)).padStart(2, '0');
+      document.getElementById('cnt-minutes').textContent = String(Math.max(0, minutes)).padStart(2, '0');
+    }
+
+    /**
+     * PARTÍCULAS SUAVES
+     */
+    function startParticles() {
+      const container = document.getElementById('particles-container');
+      const icons = ['♥', '✦', '❀'];
+
+      setInterval(() => {
+        if (!particlesEnabled) return;
+        const el = document.createElement('span');
+        el.className = 'floating-particle select-none';
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.fontSize = (10 + Math.random() * 11) + 'px';
+        el.style.color = Math.random() > 0.45 ? 'rgba(230, 201, 137, 0.42)' : 'rgba(244, 114, 140, 0.42)';
+        const duration = 9 + Math.random() * 7;
+        el.style.animationDuration = duration + 's';
+
+        container.appendChild(el);
+        setTimeout(() => el.remove(), duration * 1000);
+      }, 1500);
+    }
+
+    function toggleParticles() {
+      particlesEnabled = !particlesEnabled;
+      const btn = document.getElementById('btn-particles');
+      if (particlesEnabled) {
+        btn.classList.remove('opacity-45');
+      } else {
+        btn.classList.add('opacity-45');
+        document.getElementById('particles-container').innerHTML = '';
+      }
+    }
+
+    /**
+     * GESTOS DE SWIPE NO CELULAR E TECLADO
+     */
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const bookContainer = document.getElementById('book-container');
+
+    bookContainer.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    bookContainer.addEventListener('touchend', (e) => {
+      const diffX = touchStartX - e.changedTouches[0].screenX;
+      const diffY = touchStartY - e.changedTouches[0].screenY;
+      if (Math.abs(diffX) > 48 && Math.abs(diffX) > Math.abs(diffY) * 1.3) {
+        if (diffX > 0) nextPage();
+        else prevPage();
+      }
+    }, { passive: true });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') nextPage();
+      if (e.key === 'ArrowLeft') prevPage();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPage();
+      startParticles();
+      setInterval(updateLiveCounter, 10000);
+    });
+  </script>
+</body>
+</html>
