@@ -218,7 +218,7 @@
         <i class="fa-solid fa-heart text-[11px] text-rose-400"></i>
       </span>
       <div class="leading-tight">
-        <p class="font-display text-sm sm:text-base text-gold-200 tracking-wide">Euler & Maíra</p>
+        <p class="font-display text-sm sm:text-base text-gold-200 tracking-wide">Euler &amp; Maíra</p>
         <p class="text-[10px] sm:text-[11px] text-gold-300/75">Dezembro 2020 — 2026</p>
       </div>
     </div>
@@ -273,8 +273,8 @@
           <span id="page-indicator-badge" class="text-[10px] uppercase tracking-widest text-gold-400 font-semibold block">
             Página 1 de 10
           </span>
-          <span id="page-indicator-title" class="font-display text-xs sm:text-sm text-gold-200 truncate block" style="color: #F5E6C4;">
-            Capa • Euler & Maíra
+          <span id="page-indicator-title" class="font-display text-xs sm:text-sm text-gold-100 truncate block">
+            Capa • Euler &amp; Maíra
           </span>
         </div>
 
@@ -447,7 +447,7 @@
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="400" viewBox="0 0 500 400">
         <rect width="500" height="400" fill="#3b101b"/>
         <rect x="14" y="14" width="472" height="372" rx="10" fill="none" stroke="#d4af37" stroke-opacity="0.45" stroke-width="2"/>
-        <text x="250" y="190" text-anchor="middle" fill="#e6c989" font-family="Georgia, serif" font-size="20" font-style="italic">Euler & Maíra</text>
+        <text x="250" y="190" text-anchor="middle" fill="#e6c989" font-family="Georgia, serif" font-size="20" font-style="italic">Euler &amp; Maíra</text>
         <text x="250" y="222" text-anchor="middle" fill="#f5e6c4" font-family="sans-serif" font-size="13" opacity="0.85">${clean}</text>
       </svg>`;
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
@@ -456,15 +456,15 @@
     function escapeHtml(str) {
       if (!str) return '';
       return String(str)
-        .replace(/&/g, '&')
-        .replace(/</g, '<')
-        .replace(/>/g, '>');
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
     }
 
     // Polaroid responsiva com zoom ao tocar
     function renderPolaroid({ src, caption, rotation = '-2deg', aspectClass = 'aspect-[4/3]', extraClass = '', highlightRing = false }) {
       const fallbackUrl = buildFallbackSvg(caption);
-      const safeCapAttr = escapeHtml(caption || '').replace(/'/g, ''');
+      const safeCapAttr = escapeHtml(caption || '').replace(/'/g, '&#39;');
       return `
         <div onclick="openLightbox('${src}', '${safeCapAttr}')"
           class="polaroid relative rounded-sm cursor-zoom-in ${highlightRing ? 'ring-2 ring-gold-400 shadow-xl' : ''} ${extraClass}"
@@ -556,8 +556,7 @@
                     </div>
                   </div>
 
-                  <p class="font-serif italic text-xs sm:text-base leading-relaxed px-2"
-                    style="color: #FFF8EC; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);">
+                  <p class="font-serif italic text-xs sm:text-base text-gold-100/90 leading-relaxed px-2">
                     ${escapeHtml(d.description)}
                   </p>
                 </div>
@@ -625,7 +624,7 @@
               </div>
 
               <div class="flex items-center justify-between text-[11px] text-stone-500 pt-2 border-t border-stone-300/60 shrink-0">
-                <span class="italic font-serif">Euler & Maíra • 2020 – 2026</span>
+                <span class="italic font-serif">Euler &amp; Maíra • 2020 – 2026</span>
                 <span class="font-semibold text-burgundy-900">Página 02</span>
               </div>
             </div>
@@ -686,7 +685,7 @@
               </div>
 
               <div class="flex items-center justify-between text-[11px] text-stone-500 pt-2 border-t border-stone-300/60 shrink-0">
-                <span class="italic font-serif">Euler & Maíra • 2020 – 2026</span>
+                <span class="italic font-serif">Euler &amp; Maíra • 2020 – 2026</span>
                 <span class="font-semibold text-burgundy-900">Página 03</span>
               </div>
             </div>
@@ -745,7 +744,7 @@
               </div>
 
               <div class="flex items-center justify-between text-[11px] text-stone-500 pt-2 border-t border-stone-300/60 shrink-0">
-                <span class="italic font-serif">Euler & Maíra • 2020 – 2026</span>
+                <span class="italic font-serif">Euler &amp; Maíra • 2020 – 2026</span>
                 <span class="font-semibold text-burgundy-900">Página 04</span>
               </div>
             </div>
@@ -812,7 +811,7 @@
               </div>
 
               <div class="flex items-center justify-between text-[11px] text-stone-500 pt-2 border-t border-stone-300/60 shrink-0">
-                <span class="italic font-serif">Euler & Maíra • 2020 – 2026</span>
+                <span class="italic font-serif">Euler &amp; Maíra • 2020 – 2026</span>
                 <span class="font-semibold text-burgundy-900">Página 05</span>
               </div>
             </div>
@@ -876,7 +875,7 @@
               </div>
 
               <div class="flex items-center justify-between text-[11px] text-stone-500 pt-2 border-t border-stone-300/60 shrink-0">
-                <span class="italic font-serif">Euler & Maíra • Noivos desde Janeiro de 2024</span>
+                <span class="italic font-serif">Euler &amp; Maíra • Noivos desde Janeiro de 2024</span>
                 <span class="font-semibold text-burgundy-900">Página 06</span>
               </div>
             </div>
@@ -938,7 +937,7 @@
               </div>
 
               <div class="flex items-center justify-between text-[11px] text-stone-500 pt-2 border-t border-stone-300/60 shrink-0">
-                <span class="italic font-serif">Euler & Maíra • 2020 – 2026</span>
+                <span class="italic font-serif">Euler &amp; Maíra • 2020 – 2026</span>
                 <span class="font-semibold text-burgundy-900">Página 07</span>
               </div>
             </div>
@@ -1042,7 +1041,7 @@
               </div>
 
               <div class="flex items-center justify-between text-[11px] text-stone-500 pt-2 border-t border-stone-300/60 shrink-0">
-                <span class="italic font-serif">Euler & Maíra • Ano de Conquistas</span>
+                <span class="italic font-serif">Euler &amp; Maíra • Ano de Conquistas</span>
                 <span class="font-semibold text-burgundy-900">Página 08</span>
               </div>
             </div>
@@ -1106,7 +1105,7 @@
               </div>
 
               <div class="flex items-center justify-between text-[11px] text-stone-500 pt-2 border-t border-stone-300/60 shrink-0">
-                <span class="italic font-serif">Euler & Maíra • 2020 – 2026</span>
+                <span class="italic font-serif">Euler &amp; Maíra • 2020 – 2026</span>
                 <span class="font-semibold text-burgundy-900">Página 09</span>
               </div>
             </div>
@@ -1139,8 +1138,7 @@
                   ${renderPolaroid({ src: d.photo4, caption: 'Em breve • Altar', rotation: '2.5deg', aspectClass: 'aspect-square', extraClass: '!pb-3' })}
                 </div>
 
-                <blockquote class="font-serif italic text-sm sm:text-xl max-w-lg mx-auto leading-relaxed px-2"
-                  style="color: #FFF8EC; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);">
+                <blockquote class="font-serif italic text-sm sm:text-xl text-gold-100 max-w-lg mx-auto leading-relaxed px-2">
                   ${escapeHtml(d.quote)}
                 </blockquote>
 
@@ -1221,9 +1219,7 @@
     function updateNavigationUI() {
       const meta = PAGE_META[currentPage];
       document.getElementById('page-indicator-badge').textContent = `Página ${meta.num} de ${PAGE_META.length}`;
-      const titleEl = document.getElementById('page-indicator-title');
-      titleEl.textContent = meta.title;
-      titleEl.style.color = '#F5E6C4';
+      document.getElementById('page-indicator-title').textContent = meta.title;
 
       const isFirst = currentPage === 0;
       const isLast = currentPage === PAGE_META.length - 1;
