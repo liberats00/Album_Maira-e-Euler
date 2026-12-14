@@ -62,7 +62,6 @@
       background: radial-gradient(circle at 50% 30%, #3d141f 0%, #1d080d 68%, #100306 100%);
     }
 
-    /* Textura artesanal do papel das páginas */
     .paper-texture {
       background-color: #f8f2e7;
       background-image:
@@ -73,7 +72,6 @@
       background-position: 0 0, 12px 16px, 0 0;
     }
 
-    /* Capa estilo livro encadernado em couro/linho vinho */
     .leather-cover {
       background:
         radial-gradient(circle at 30% 25%, rgba(140, 39, 62, 0.45), transparent 60%),
@@ -90,7 +88,6 @@
       background: linear-gradient(90deg, rgba(0,0,0,0.45) 0%, rgba(255,255,255,0.12) 35%, rgba(0,0,0,0.35) 70%, transparent 100%);
     }
 
-    /* Polaroid com sombra realista e resposta ao toque */
     .polaroid {
       background: #fffdf9;
       padding: 6px 6px 20px 6px;
@@ -111,13 +108,11 @@
       }
     }
 
-    /* Enquadramento priorizando rostos */
     .portrait-focus {
       object-fit: cover;
       object-position: center 20%;
     }
 
-    /* Fita adesiva decorativa */
     .washi-tape {
       position: absolute;
       width: 56px;
@@ -129,7 +124,6 @@
       z-index: 15;
     }
 
-    /* Transição 3D suave entre páginas */
     .book-stage {
       perspective: 2000px;
     }
@@ -169,7 +163,6 @@
       100% { transform: rotateY(0deg) translateX(0) scale(1); opacity: 1; }
     }
 
-    /* Partículas flutuantes */
     .floating-particle {
       position: fixed;
       pointer-events: none;
@@ -185,7 +178,6 @@
       100% { transform: translateY(-8dvh) rotate(360deg) scale(1.05); opacity: 0; }
     }
 
-    /* Barra de rolagem interna discreta */
     .page-scroll::-webkit-scrollbar {
       width: 4px;
       height: 4px;
@@ -208,10 +200,8 @@
 </head>
 <body class="text-stone-800 font-body flex flex-col justify-between select-none">
 
-  <!-- Partículas Românticas -->
   <div id="particles-container" aria-hidden="true"></div>
 
-  <!-- Cabeçalho Compacto Mobile-First -->
   <header class="w-full max-w-3xl mx-auto px-3 sm:px-5 pt-2.5 pb-1.5 flex items-center justify-between z-30 shrink-0">
     <div class="flex items-center gap-2 text-gold-200">
       <span class="w-7 h-7 rounded-full bg-burgundy-800/90 border border-gold-400/45 flex items-center justify-center text-gold-300 shadow">
@@ -235,33 +225,24 @@
     </div>
   </header>
 
-  <!-- Área Principal do Livro -->
   <main class="flex-1 min-h-0 w-full max-w-3xl mx-auto px-2.5 sm:px-5 py-1 flex items-center justify-center book-stage relative">
-    <!-- Seta Lateral Esquerda -->
     <button onclick="prevPage()" id="side-prev-btn" aria-label="Página anterior"
       class="hidden md:flex absolute -left-11 z-30 w-10 h-10 rounded-full bg-burgundy-900/90 hover:bg-burgundy-800 text-gold-200 border border-gold-400/40 items-center justify-center shadow-xl transition disabled:opacity-25 disabled:pointer-events-none">
       <i class="fa-solid fa-chevron-left text-sm"></i>
     </button>
 
-    <!-- Folha / Página Atual -->
     <div id="book-container" class="w-full h-full max-h-[760px] relative flex items-stretch">
-      <div id="page-viewport" class="page-card w-full h-full rounded-2xl overflow-hidden relative shadow-2xl border border-gold-400/20">
-        <!-- Renderizado via JS -->
-      </div>
+      <div id="page-viewport" class="page-card w-full h-full rounded-2xl overflow-hidden relative shadow-2xl border border-gold-400/20"></div>
     </div>
 
-    <!-- Seta Lateral Direita -->
     <button onclick="nextPage()" id="side-next-btn" aria-label="Próxima página"
       class="hidden md:flex absolute -right-11 z-30 w-10 h-10 rounded-full bg-burgundy-900/90 hover:bg-burgundy-800 text-gold-200 border border-gold-400/40 items-center justify-center shadow-xl transition disabled:opacity-25 disabled:pointer-events-none">
       <i class="fa-solid fa-chevron-right text-sm"></i>
     </button>
   </main>
 
-  <!-- Rodapé de Navegação Otimizado para Polegar -->
   <footer class="w-full max-w-3xl mx-auto px-2.5 sm:px-5 pt-1.5 pb-2.5 z-30 shrink-0">
     <div class="bg-burgundy-950/90 backdrop-blur-md border border-gold-400/30 rounded-2xl px-2.5 sm:px-4 py-2 shadow-xl flex flex-col gap-1.5">
-
-      <!-- Botões Grandes e Confortáveis -->
       <div class="flex items-center justify-between gap-2">
         <button id="btn-prev" onclick="prevPage()"
           class="min-w-[96px] sm:min-w-[112px] py-2 px-3 rounded-xl text-xs sm:text-sm font-medium bg-burgundy-800/95 active:scale-95 text-gold-200 border border-gold-400/30 transition flex items-center justify-center gap-1.5 disabled:opacity-30 disabled:pointer-events-none">
@@ -285,14 +266,10 @@
         </button>
       </div>
 
-      <!-- Barra de Capítulos Compacta com Rolagem Horizontal Suave -->
-      <div id="page-dots-nav" class="flex items-center justify-start sm:justify-center gap-1 overflow-x-auto no-scrollbar pt-1 border-t border-gold-400/15">
-        <!-- Preenchido via JS -->
-      </div>
+      <div id="page-dots-nav" class="flex items-center justify-start sm:justify-center gap-1 overflow-x-auto no-scrollbar pt-1 border-t border-gold-400/15"></div>
     </div>
   </footer>
 
-  <!-- Lightbox para Ampliar Qualquer Foto ao Tocar -->
   <div id="lightbox-modal" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-black/92 backdrop-blur-md items-center justify-center p-3 sm:p-6">
     <div class="relative max-w-lg w-full flex flex-col items-center" onclick="event.stopPropagation()">
       <button onclick="closeLightbox()" aria-label="Fechar foto"
@@ -502,7 +479,6 @@
 
     function getPageHTML(index) {
       switch (index) {
-        // PÁGINA 1: CAPA DO ÁLBUM
         case 0: {
           const d = ALBUM_CONTENT.cover;
           const fallbackUrl = buildFallbackSvg(d.photoCaption);
@@ -562,7 +538,6 @@
           `;
         }
 
-        // PÁGINA 2: DEZEMBRO DE 2020 — INÍCIO DO NAMORO
         case 1: {
           const d = ALBUM_CONTENT.p2020;
           return `
@@ -583,28 +558,16 @@
                 <div class="grid grid-cols-2 gap-3 sm:gap-5 px-1 pt-2">
                   <div class="relative">
                     <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 -rotate-3"></div>
-                    ${renderPolaroid({
-                      src: d.photo1,
-                      caption: d.caption1,
-                      rotation: '-2.5deg',
-                      aspectClass: 'aspect-[3/4]'
-                    })}
+                    ${renderPolaroid({ src: d.photo1, caption: d.caption1, rotation: '-2.5deg', aspectClass: 'aspect-[3/4]' })}
                   </div>
                   <div class="relative mt-2 sm:mt-4">
                     <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 rotate-3 bg-rose-300/50"></div>
-                    ${renderPolaroid({
-                      src: d.photo2,
-                      caption: d.caption2,
-                      rotation: '2.5deg',
-                      aspectClass: 'aspect-[3/4]'
-                    })}
+                    ${renderPolaroid({ src: d.photo2, caption: d.caption2, rotation: '2.5deg', aspectClass: 'aspect-[3/4]' })}
                   </div>
                 </div>
 
                 <div class="bg-white/75 border border-stone-200/90 rounded-xl p-3.5 sm:p-4 shadow-sm">
-                  <p class="text-xs sm:text-base text-stone-800 leading-relaxed">
-                    ${escapeHtml(d.story)}
-                  </p>
+                  <p class="text-xs sm:text-base text-stone-800 leading-relaxed">${escapeHtml(d.story)}</p>
                   <div class="mt-2.5 pt-2 border-t border-dashed border-stone-300 flex items-center justify-between text-[11px] sm:text-xs text-burgundy-800 font-semibold">
                     <span>Início do Namoro</span>
                     <span>♥ Dezembro de 2020</span>
@@ -620,7 +583,6 @@
           `;
         }
 
-        // PÁGINA 3: 2021 — DE MÃOS DADAS
         case 2: {
           const d = ALBUM_CONTENT.p2021;
           return `
@@ -645,30 +607,15 @@
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 px-1 pt-1">
                   <div class="relative">
                     <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 -rotate-3"></div>
-                    ${renderPolaroid({
-                      src: d.photo1,
-                      caption: d.caption1,
-                      rotation: '-2deg',
-                      aspectClass: 'aspect-square'
-                    })}
+                    ${renderPolaroid({ src: d.photo1, caption: d.caption1, rotation: '-2deg', aspectClass: 'aspect-square' })}
                   </div>
                   <div class="relative">
                     <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 rotate-2 bg-amber-200/75"></div>
-                    ${renderPolaroid({
-                      src: d.photo2,
-                      caption: d.caption2,
-                      rotation: '2deg',
-                      aspectClass: 'aspect-square'
-                    })}
+                    ${renderPolaroid({ src: d.photo2, caption: d.caption2, rotation: '2deg', aspectClass: 'aspect-square' })}
                   </div>
                   <div class="col-span-2 sm:col-span-1 max-w-[200px] sm:max-w-none mx-auto w-full relative">
                     <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 -rotate-1"></div>
-                    ${renderPolaroid({
-                      src: d.photo3,
-                      caption: d.caption3,
-                      rotation: '-1.5deg',
-                      aspectClass: 'aspect-square'
-                    })}
+                    ${renderPolaroid({ src: d.photo3, caption: d.caption3, rotation: '-1.5deg', aspectClass: 'aspect-square' })}
                   </div>
                 </div>
               </div>
@@ -681,7 +628,6 @@
           `;
         }
 
-        // PÁGINA 4: 2022 — CUMPLICIDADE E SINTONIA
         case 3: {
           const d = ALBUM_CONTENT.p2022;
           return `
@@ -706,21 +652,11 @@
                 <div class="grid grid-cols-2 gap-3 sm:gap-5 px-1 pt-1">
                   <div class="relative">
                     <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 -rotate-2"></div>
-                    ${renderPolaroid({
-                      src: d.photo1,
-                      caption: d.caption1,
-                      rotation: '-2deg',
-                      aspectClass: 'aspect-[4/3]'
-                    })}
+                    ${renderPolaroid({ src: d.photo1, caption: d.caption1, rotation: '-2deg', aspectClass: 'aspect-[4/3]' })}
                   </div>
                   <div class="relative">
                     <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 rotate-2 bg-rose-300/50"></div>
-                    ${renderPolaroid({
-                      src: d.photo2,
-                      caption: d.caption2,
-                      rotation: '2deg',
-                      aspectClass: 'aspect-[4/3]'
-                    })}
+                    ${renderPolaroid({ src: d.photo2, caption: d.caption2, rotation: '2deg', aspectClass: 'aspect-[4/3]' })}
                   </div>
                 </div>
 
@@ -738,7 +674,6 @@
           `;
         }
 
-        // PÁGINA 5: 2023 — VITÓRIAS E HORIZONTE
         case 4: {
           const d = ALBUM_CONTENT.p2023;
           return `
@@ -763,31 +698,15 @@
                 <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 px-1 pt-1">
                   <div class="relative">
                     <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 -rotate-2"></div>
-                    ${renderPolaroid({
-                      src: d.photo1,
-                      caption: d.caption1,
-                      rotation: '-2deg',
-                      aspectClass: 'aspect-square',
-                      highlightRing: true
-                    })}
+                    ${renderPolaroid({ src: d.photo1, caption: d.caption1, rotation: '-2deg', aspectClass: 'aspect-square', highlightRing: true })}
                   </div>
                   <div class="relative">
                     <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 rotate-2"></div>
-                    ${renderPolaroid({
-                      src: d.photo2,
-                      caption: d.caption2,
-                      rotation: '2deg',
-                      aspectClass: 'aspect-square'
-                    })}
+                    ${renderPolaroid({ src: d.photo2, caption: d.caption2, rotation: '2deg', aspectClass: 'aspect-square' })}
                   </div>
                   <div class="col-span-2 sm:col-span-1 max-w-[200px] sm:max-w-none mx-auto w-full relative">
                     <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 -rotate-1"></div>
-                    ${renderPolaroid({
-                      src: d.photo3,
-                      caption: d.caption3,
-                      rotation: '-1.5deg',
-                      aspectClass: 'aspect-square'
-                    })}
+                    ${renderPolaroid({ src: d.photo3, caption: d.caption3, rotation: '-1.5deg', aspectClass: 'aspect-square' })}
                   </div>
                 </div>
 
@@ -804,7 +723,6 @@
           `;
         }
 
-        // PÁGINA 6: JANEIRO DE 2024 — O NOSSO NOIVADO
         case 5: {
           const d = ALBUM_CONTENT.p2024;
           return `
@@ -826,37 +744,19 @@
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-3.5 items-center">
                   <div class="sm:col-span-5 max-w-[230px] sm:max-w-none mx-auto w-full relative pt-1">
                     <div class="washi-tape -top-1.5 left-1/2 -translate-x-1/2 -rotate-2 bg-amber-300/80"></div>
-                    ${renderPolaroid({
-                      src: d.photoMain,
-                      caption: d.captionMain,
-                      rotation: '-1.5deg',
-                      aspectClass: 'aspect-square',
-                      highlightRing: true
-                    })}
+                    ${renderPolaroid({ src: d.photoMain, caption: d.captionMain, rotation: '-1.5deg', aspectClass: 'aspect-square', highlightRing: true })}
                   </div>
                   <div class="sm:col-span-7 bg-white/80 border border-gold-400/40 rounded-xl p-3.5 sm:p-4 shadow-sm">
-                    <p class="text-xs sm:text-base text-stone-800 leading-relaxed">
-                      ${escapeHtml(d.story)}
-                    </p>
+                    <p class="text-xs sm:text-base text-stone-800 leading-relaxed">${escapeHtml(d.story)}</p>
                   </div>
                 </div>
 
                 <div class="grid grid-cols-2 gap-3 sm:gap-5 px-1 pt-1">
                   <div class="relative">
-                    ${renderPolaroid({
-                      src: d.photo2,
-                      caption: d.caption2,
-                      rotation: '-2deg',
-                      aspectClass: 'aspect-[4/3]'
-                    })}
+                    ${renderPolaroid({ src: d.photo2, caption: d.caption2, rotation: '-2deg', aspectClass: 'aspect-[4/3]' })}
                   </div>
                   <div class="relative">
-                    ${renderPolaroid({
-                      src: d.photo3,
-                      caption: d.caption3,
-                      rotation: '2deg',
-                      aspectClass: 'aspect-[4/3]'
-                    })}
+                    ${renderPolaroid({ src: d.photo3, caption: d.caption3, rotation: '2deg', aspectClass: 'aspect-[4/3]' })}
                   </div>
                 </div>
               </div>
@@ -869,7 +769,6 @@
           `;
         }
 
-        // PÁGINA 7: 2025 — SORRISOS LEVES
         case 6: {
           const d = ALBUM_CONTENT.p2025;
           return `
@@ -894,21 +793,11 @@
                 <div class="grid grid-cols-2 gap-3 sm:gap-5 px-1 pt-1">
                   <div class="relative">
                     <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 -rotate-2"></div>
-                    ${renderPolaroid({
-                      src: d.photo1,
-                      caption: d.caption1,
-                      rotation: '-2deg',
-                      aspectClass: 'aspect-[4/3]'
-                    })}
+                    ${renderPolaroid({ src: d.photo1, caption: d.caption1, rotation: '-2deg', aspectClass: 'aspect-[4/3]' })}
                   </div>
                   <div class="relative">
                     <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 rotate-2"></div>
-                    ${renderPolaroid({
-                      src: d.photo2,
-                      caption: d.caption2,
-                      rotation: '2deg',
-                      aspectClass: 'aspect-[4/3]'
-                    })}
+                    ${renderPolaroid({ src: d.photo2, caption: d.caption2, rotation: '2deg', aspectClass: 'aspect-[4/3]' })}
                   </div>
                 </div>
 
@@ -925,7 +814,6 @@
           `;
         }
 
-        // PÁGINA 8: 2026 — O ANO DE CONQUISTAS + CONTADOR AO VIVO
         case 7: {
           const d = ALBUM_CONTENT.p2026;
           return `
@@ -954,7 +842,6 @@
                   ${renderPolaroid({ src: d.photo4, caption: d.caption4, rotation: '1.5deg', aspectClass: 'aspect-square' })}
                   ${renderPolaroid({ src: d.photo5, caption: d.caption5, rotation: '-1deg', aspectClass: 'aspect-square' })}
 
-                  <!-- Contador em Tempo Real -->
                   <div class="bg-burgundy-900 text-gold-200 rounded-md p-2.5 sm:p-3 flex flex-col justify-center items-center text-center shadow-lg border border-gold-400/40">
                     <span class="text-[9px] sm:text-[10px] uppercase tracking-widest text-gold-300/85 mb-1">Juntos Desde Dez/2020</span>
                     <div class="grid grid-cols-3 gap-1 w-full text-center">
@@ -986,7 +873,6 @@
           `;
         }
 
-        // PÁGINA 9: CARTA INTERATIVA PARA MAÍRA
         case 8: {
           const d = ALBUM_CONTENT.letter;
           if (!isLetterOpen) {
@@ -1047,7 +933,6 @@
           `;
         }
 
-        // PÁGINA 10: ENCERRAMENTO — CASAMENTO, EM BREVE...
         case 9: {
           const d = ALBUM_CONTENT.closing;
           return `
@@ -1065,7 +950,6 @@
                   </h2>
                 </div>
 
-                <!-- Mosaico Final de 4 Polaroids da Caminhada -->
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5 w-full max-w-xl my-3 px-1">
                   ${renderPolaroid({ src: d.photo1, caption: '2020 • O Início', rotation: '-2.5deg', aspectClass: 'aspect-square', extraClass: '!pb-3' })}
                   ${renderPolaroid({ src: d.photo2, caption: '2023 • Vitórias', rotation: '2deg', aspectClass: 'aspect-square', extraClass: '!pb-3' })}
@@ -1098,9 +982,6 @@
       }
     }
 
-    /**
-     * NAVEGAÇÃO ENTRE PÁGINAS COM ANIMAÇÃO
-     */
     function renderPage(direction = null) {
       const viewport = document.getElementById('page-viewport');
 
@@ -1190,9 +1071,6 @@
       }
     }
 
-    /**
-     * ENVELOPE INTERATIVO (PÁGINA 9)
-     */
     function openLetterEnvelope() {
       isLetterOpen = true;
       renderPage();
@@ -1203,9 +1081,6 @@
       renderPage();
     }
 
-    /**
-     * CONTADOR EM TEMPO REAL DESDE DEZEMBRO DE 2020 (PÁGINA 8)
-     */
     function updateLiveCounter() {
       const yearsEl = document.getElementById('cnt-years');
       if (!yearsEl) return;
@@ -1237,9 +1112,6 @@
       document.getElementById('cnt-minutes').textContent = String(Math.max(0, minutes)).padStart(2, '0');
     }
 
-    /**
-     * PARTÍCULAS SUAVES
-     */
     function startParticles() {
       const container = document.getElementById('particles-container');
       const icons = ['♥', '✦', '❀'];
@@ -1271,9 +1143,6 @@
       }
     }
 
-    /**
-     * GESTOS DE SWIPE NO CELULAR E TECLADO
-     */
     let touchStartX = 0;
     let touchStartY = 0;
     const bookContainer = document.getElementById('book-container');
