@@ -1223,8 +1223,12 @@
     function updateNavigationUI() {
       const meta = PAGE_META[currentPage];
       document.getElementById('page-indicator-badge').textContent = `Página ${meta.num} de ${PAGE_META.length}`;
-      document.getElementById('page-indicator-title').textContent = meta.title;
-
+      function updateNavigationUI() {
+      const meta = PAGE_META[currentPage];
+      document.getElementById('page-indicator-badge').textContent = `Página ${meta.num} de ${PAGE_META.length}`;
+      const titleEl = document.getElementById('page-indicator-title');
+      titleEl.textContent = meta.title;
+      titleEl.style.setProperty('color', '#F5E6C4', 'important');
       const isFirst = currentPage === 0;
       const isLast = currentPage === PAGE_META.length - 1;
 
