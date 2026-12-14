@@ -1220,16 +1220,7 @@
       renderPage(dir);
     }
 
-    function updateNavigationUI() {
-      const meta = PAGE_META[currentPage];
-      document.getElementById('page-indicator-badge').textContent = `Página ${meta.num} de ${PAGE_META.length}`;
-      const titleEl = document.getElementById('page-indicator-title');
-      if (titleEl) {
-        titleEl.textContent = meta.title;
-        titleEl.style.setProperty('color', '#F5E6C4', 'important');
-      }
-
-      const isFirst = currentPage === 0;
+    const isFirst = currentPage === 0;
       const isLast = currentPage === PAGE_META.length - 1;
 
       document.getElementById('btn-prev').disabled = isFirst;
@@ -1258,11 +1249,6 @@
       }
     }
 
-      const activePill = document.getElementById(`dot-btn-${currentPage}`);
-      if (activePill) {
-        activePill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
-      }
-    }
 
     /**
      * ENVELOPE INTERATIVO (PÁGINA 9)
