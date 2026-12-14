@@ -464,7 +464,7 @@
     // Polaroid responsiva com zoom ao tocar
     function renderPolaroid({ src, caption, rotation = '-2deg', aspectClass = 'aspect-[4/3]', extraClass = '', highlightRing = false }) {
       const fallbackUrl = buildFallbackSvg(caption);
-      const safeCapAttr = escapeHtml(caption || '').replace(/'/g, ''');
+      const safeCapAttr = escapeHtml(caption || '').replace(/'/g, '&#39;');
       return `
         <div onclick="openLightbox('${src}', '${safeCapAttr}')"
           class="polaroid relative rounded-sm cursor-zoom-in ${highlightRing ? 'ring-2 ring-gold-400 shadow-xl' : ''} ${extraClass}"
