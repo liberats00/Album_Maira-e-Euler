@@ -556,9 +556,12 @@
                     </div>
                   </div>
 
-                  <p class="font-serif italic text-xs sm:text-base text-gold-100/90 leading-relaxed px-2">
-                    ${escapeHtml(d.description)}
-                  </p>
+                  <p
+                class="font-serif italic text-xs sm:text-base leading-relaxed px-2"
+                style="color: #FFF8EC; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);"
+              >
+                ${escapeHtml(d.descrição)}
+              </p>
                 </div>
 
                 <div>
@@ -1164,7 +1167,7 @@
     }
 
     /**
-     * NAVEGAÇÃO ENTRE PÁGINAS COM ANIMAÇÃO
+- NAVEGAÇÃO ENTRE PÁGINAS COM ANIMAÇÃO
      */
     function renderPage(direction = null) {
       const viewport = document.getElementById('page-viewport');
@@ -1222,7 +1225,9 @@
     function updateNavigationUI() {
       const meta = PAGE_META[currentPage];
       document.getElementById('page-indicator-badge').textContent = `Página ${meta.num} de ${PAGE_META.length}`;
-      document.getElementById('page-indicator-title').textContent = meta.title;
+      const titleEl = document.getElementById('page-indicator-title');
+      titleEl.textContent = meta.title;
+      titleEl.style.color = '#E8D5B7';
 
       const isFirst = currentPage === 0;
       const isLast = currentPage === PAGE_META.length - 1;
@@ -1252,121 +1257,3 @@
         activePill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
       }
     }
-
-    /**
-     * ENVELOPE INTERATIVO (PÁGINA 9)
-     */
-    function openLetterEnvelope() {
-      isLetterOpen = true;
-      renderPage();
-    }
-
-    function closeLetterEnvelope() {
-      isLetterOpen = false;
-      renderPage();
-    }
-
-    /**
-     * CONTADOR EM TEMPO REAL DESDE DEZEMBRO DE 2020 (PÁGINA 8)
-     */
-    function updateLiveCounter() {
-      const yearsEl = document.getElementById('cnt-years');
-      if (!yearsEl) return;
-
-      const start = new Date(START_DATE_ISO);
-      const now = new Date();
-
-      if (isNaN(start.getTime()) || now < start) return;
-
-      let years = now.getFullYear() - start.getFullYear();
-      let months = now.getMonth() - start.getMonth();
-      let days = now.getDate() - start.getDate();
-      let hours = now.getHours() - start.getHours();
-      let minutes = now.getMinutes() - start.getMinutes();
-
-      if (minutes < 0) { minutes += 60; hours--; }
-      if (hours < 0) { hours += 24; days--; }
-      if (days < 0) {
-        const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
-        days += prevMonth.getDate();
-        months--;
-      }
-      if (months < 0) { months += 12; years--; }
-
-      yearsEl.textContent = Math.max(0, years);
-      document.getElementById('cnt-months').textContent = Math.max(0, months);
-      document.getElementById('cnt-days').textContent = Math.max(0, days);
-      document.getElementById('cnt-hours').textContent = String(Math.max(0, hours)).padStart(2, '0');
-      document.getElementById('cnt-minutes').textContent = String(Math.max(0, minutes)).padStart(2, '0');
-    }
-
-    /**
-     * PARTÍCULAS SUAVES
-     */
-    function startParticles() {
-      const container = document.getElementById('particles-container');
-      const icons = ['♥', '✦', '❀'];
-
-      setInterval(() => {
-        if (!particlesEnabled) return;
-        const el = document.createElement('span');
-        el.className = 'floating-particle select-none';
-        el.textContent = icons[Math.floor(Math.random() * icons.length)];
-        el.style.left = Math.random() * 100 + 'vw';
-        el.style.fontSize = (10 + Math.random() * 11) + 'px';
-        el.style.color = Math.random() > 0.45 ? 'rgba(230, 201, 137, 0.42)' : 'rgba(244, 114, 140, 0.42)';
-        const duration = 9 + Math.random() * 7;
-        el.style.animationDuration = duration + 's';
-
-        container.appendChild(el);
-        setTimeout(() => el.remove(), duration * 1000);
-      }, 1500);
-    }
-
-    function toggleParticles() {
-      particlesEnabled = !particlesEnabled;
-      const btn = document.getElementById('btn-particles');
-      if (particlesEnabled) {
-        btn.classList.remove('opacity-45');
-      } else {
-        btn.classList.add('opacity-45');
-        document.getElementById('particles-container').innerHTML = '';
-      }
-    }
-
-    /**
-     * GESTOS DE SWIPE NO CELULAR E TECLADO
-     */
-    let touchStartX = 0;
-    let touchStartY = 0;
-    const bookContainer = document.getElementById('book-container');
-
-    bookContainer.addEventListener('touchstart', (e) => {
-      touchStartX = e.changedTouches[0].screenX;
-      touchStartY = e.changedTouches[0].screenY;
-    }, { passive: true });
-
-    bookContainer.addEventListener('touchend', (e) => {
-      const diffX = touchStartX - e.changedTouches[0].screenX;
-      const diffY = touchStartY - e.changedTouches[0].screenY;
-      // Só vira a página se o movimento horizontal for claramente maior que a rolagem vertical
-      if (Math.abs(diffX) > 48 && Math.abs(diffX) > Math.abs(diffY) * 1.3) {
-        if (diffX > 0) nextPage();
-        else prevPage();
-      }
-    }, { passive: true });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowRight') nextPage();
-      if (e.key === 'ArrowLeft') prevPage();
-    });
-
-    window.addEventListener('DOMContentLoaded', () => {
-      renderPage();
-      startParticles();
-      setInterval(updateLiveCounter, 10000);
-    });
-  </script>
-</body>
-</html>
