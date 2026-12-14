@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nossa Caminhada: Euler & Maíra (2020 – 2026)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Dancing+Script:wght@600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['"Playfair Display"', 'serif'],
+            serif: ['"Cormorant Garamond"', 'serif'],
+            body: ['"Lora"', 'serif'],
+            hand: ['"Caveat"', 'cursive'],
+            script: ['"Dancing Script"', 'cursive'],
+          },
+          colors: {
+            burgundy: {
+              950: '#1f090e',
+              900: '#2d0d14',
+              800: '#4a1521',
+              700: '#6b1d2f',
+              600: '#8c273e',
+            },
+            gold: {
+              200: '#f5e6c4',
+              300: '#e6c989',
+              400: '#d4af37',
+              500: '#b89225',
+              600: '#8f6f17',
+            },
+            paper: {
+              light: '#fbf7f0',
+              base: '#f4ece0',
+              warm: '#ebe0cf',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 30%, #3d141f 0%, #1d080d 68%, #100306 100%);
+    }
+
+    /* Textura artesanal do papel das páginas */
+    .paper-texture {
+      background-color: #f8f2e7;
+      background-image:
+        radial-gradient(rgba(168, 142, 108, 0.09) 1px, transparent 0),
+        radial-gradient(rgba(139, 108, 74, 0.06) 1px, transparent 0),
+        linear-gradient(to right, rgba(82, 58, 35, 0.14) 0%, rgba(255, 255, 255, 0.45) 4%, rgba(255, 255, 255, 0) 14%, rgba(255, 255, 255, 0) 94%, rgba(82, 58, 35, 0.12) 100%);
+      background-size: 24px 24px, 34px 34px, 100% 100%;
+      background-position: 0 0, 12px 16px, 0 0;
+    }
+
+    /* Capa estilo livro encadernado em couro/linho vinho */
+    .leather-cover {
+      background:
+        radial-gradient(circle at 30% 25%, rgba(140, 39, 62, 0.45), transparent 60%),
+        repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.02) 0px, rgba(255, 255, 255, 0.02) 2px, transparent 2px, transparent 5px),
+        linear-gradient(145deg, #4d1321 0%, #2e0a13 55%, #1f060c 100%);
+      box-shadow:
+        inset 12px 0 22px rgba(0, 0, 0, 0.55),
+        inset -2px 0 6px rgba(212, 175, 55, 0.35),
+        inset 0 2px 6px rgba(255, 255, 255, 0.12),
+        0 20px 50px -10px rgba(0, 0, 0, 0.85);
+    }
+
+    .book-spine-groove {
+      background: linear-gradient(90deg, rgba(0,0,0,0.45) 0%, rgba(255,255,255,0.12) 35%, rgba(0,0,0,0.35) 70%, transparent 100%);
+    }
+
+    /* Polaroid com sombra realista e resposta ao toque */
+    .polaroid {
+      background: #fffdf9;
+      padding: 6px 6px 20px 6px;
+      box-shadow: 0 8px 20px -4px rgba(45, 25, 12, 0.25), 0 2px 5px rgba(0, 0, 0, 0.1);
+      border: 1px solid #ede4d5;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+    }
+
+    .polaroid:active {
+      transform: scale(0.98) !important;
+    }
+
+    @media (hover: hover) {
+      .polaroid:hover {
+        transform: scale(1.03) rotate(0deg) !important;
+        box-shadow: 0 16px 30px -6px rgba(45, 25, 12, 0.35);
+        z-index: 20;
+      }
+    }
+
+    /* Enquadramento priorizando rostos */
+    .portrait-focus {
+      object-fit: cover;
+      object-position: center 20%;
+    }
+
+    /* Fita adesiva decorativa */
+    .washi-tape {
+      position: absolute;
+      width: 56px;
+      height: 16px;
+      background: rgba(226, 196, 152, 0.72);
+      border-left: 2px dashed rgba(255,255,255,0.45);
+      border-right: 2px dashed rgba(255,255,255,0.45);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+      z-index: 15;
+    }
+
+    /* Transição 3D suave entre páginas */
+    .book-stage {
+      perspective: 2000px;
+    }
+
+    .page-card {
+      transform-style: preserve-3d;
+      transform-origin: left center;
+    }
+
+    .page-flip-next-out {
+      animation: flipNextOut 0.32s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    .page-flip-next-in {
+      animation: flipNextIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .page-flip-prev-out {
+      animation: flipPrevOut 0.32s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    .page-flip-prev-in {
+      animation: flipPrevIn 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes flipNextOut {
+      0% { transform: rotateY(0deg) scale(1); opacity: 1; }
+      100% { transform: rotateY(-22deg) translateX(-14px) scale(0.98); opacity: 0; }
+    }
+    @keyframes flipNextIn {
+      0% { transform: rotateY(20deg) translateX(16px) scale(0.98); opacity: 0; }
+      100% { transform: rotateY(0deg) translateX(0) scale(1); opacity: 1; }
+    }
+    @keyframes flipPrevOut {
+      0% { transform: rotateY(0deg) scale(1); opacity: 1; }
+      100% { transform: rotateY(22deg) translateX(14px) scale(0.98); opacity: 0; }
+    }
+    @keyframes flipPrevIn {
+      0% { transform: rotateY(-20deg) translateX(-16px) scale(0.98); opacity: 0; }
+      100% { transform: rotateY(0deg) translateX(0) scale(1); opacity: 1; }
+    }
+
+    /* Partículas flutuantes */
+    .floating-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 40;
+      animation: floatUp linear forwards;
+      opacity: 0;
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(102dvh) rotate(0deg) scale(0.75); opacity: 0; }
+      15% { opacity: 0.65; }
+      85% { opacity: 0.55; }
+      100% { transform: translateY(-8dvh) rotate(360deg) scale(1.05); opacity: 0; }
+    }
+
+    /* Barra de rolagem interna discreta */
+    .page-scroll::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    .page-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .page-scroll::-webkit-scrollbar-thumb {
+      background: rgba(107, 29, 47, 0.25);
+      border-radius: 999px;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="text-stone-800 font-body flex flex-col justify-between select-none">
+
+  <!-- Partículas Românticas -->
+  <div id="particles-container" aria-hidden="true"></div>
+
+  <!-- Cabeçalho Compacto Mobile-First -->
+  <header class="w-full max-w-3xl mx-auto px-3 sm:px-5 pt-2.5 pb-1.5 flex items-center justify-between z-30 shrink-0">
+    <div class="flex items-center gap-2 text-gold-200">
+      <span class="w-7 h-7 rounded-full bg-burgundy-800/90 border border-gold-400/45 flex items-center justify-center text-gold-300 shadow">
+        <i class="fa-solid fa-heart text-[11px] text-rose-400"></i>
+      </span>
+      <div class="leading-tight">
+        <p class="font-display text-sm sm:text-base text-gold-200 tracking-wide">Euler & Maíra</p>
+        <p class="text-[10px] sm:text-[11px] text-gold-300/75">Dezembro 2020 — 2026</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <span class="hidden sm:inline-flex items-center gap-1.5 text-[11px] text-gold-300/75 bg-burgundy-900/70 px-2.5 py-1 rounded-full border border-gold-400/20">
+        <i class="fa-solid fa-hand-pointer text-gold-400"></i>
+        Arraste ou toque para folhear
+      </span>
+      <button id="btn-particles" onclick="toggleParticles()" aria-label="Ativar ou pausar brilhos"
+        class="w-8 h-8 rounded-full bg-burgundy-900/90 active:scale-95 text-gold-200 border border-gold-400/35 flex items-center justify-center shadow-sm transition">
+        <i class="fa-solid fa-sparkles text-xs text-gold-300"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Área Principal do Livro (Adapta perfeitamente à altura da tela do celular) -->
+  <main class="flex-1 min-h-0 w-full max-w-3xl mx-auto px-2.5 sm:px-5 py-1 flex items-center justify-center book-stage relative">
+    <!-- Seta Lateral Esquerda (Telas maiores) -->
+    <button onclick="prevPage()" id="side-prev-btn" aria-label="Página anterior"
+      class="hidden md:flex absolute -left-11 z-30 w-10 h-10 rounded-full bg-burgundy-900/90 hover:bg-burgundy-800 text-gold-200 border border-gold-400/40 items-center justify-center shadow-xl transition disabled:opacity-25 disabled:pointer-events-none">
+      <i class="fa-solid fa-chevron-left text-sm"></i>
+    </button>
+
+    <!-- Folha / Página Atual -->
+    <div id="book-container" class="w-full h-full max-h-[760px] relative flex items-stretch">
+      <div id="page-viewport" class="page-card w-full h-full rounded-2xl overflow-hidden relative shadow-2xl border border-gold-400/20">
+        <!-- Renderizado via JS -->
+      </div>
+    </div>
+
+    <!-- Seta Lateral Direita (Telas maiores) -->
+    <button onclick="nextPage()" id="side-next-btn" aria-label="Próxima página"
+      class="hidden md:flex absolute -right-11 z-30 w-10 h-10 rounded-full bg-burgundy-900/90 hover:bg-burgundy-800 text-gold-200 border border-gold-400/40 items-center justify-center shadow-xl transition disabled:opacity-25 disabled:pointer-events-none">
+      <i class="fa-solid fa-chevron-right text-sm"></i>
+    </button>
+  </main>
+
+  <!-- Rodapé de Navegação Otimizado para Polegar -->
+  <footer class="w-full max-w-3xl mx-auto px-2.5 sm:px-5 pt-1.5 pb-2.5 z-30 shrink-0">
+    <div class="bg-burgundy-950/90 backdrop-blur-md border border-gold-400/30 rounded-2xl px-2.5 sm:px-4 py-2 shadow-xl flex flex-col gap-1.5">
+
+      <!-- Botões Grandes e Confortáveis -->
+      <div class="flex items-center justify-between gap-2">
+        <button id="btn-prev" onclick="prevPage()"
+          class="min-w-[96px] sm:min-w-[112px] py-2 px-3 rounded-xl text-xs sm:text-sm font-medium bg-burgundy-800/95 active:scale-95 text-gold-200 border border-gold-400/30 transition flex items-center justify-center gap-1.5 disabled:opacity-30 disabled:pointer-events-none">
+          <i class="fa-solid fa-arrow-left text-xs"></i>
+          <span>Anterior</span>
+        </button>
+
+        <div class="text-center px-1 flex-1 min-w-0">
+          <span id="page-indicator-badge" class="text-[10px] uppercase tracking-widest text-gold-400 font-semibold block">
+            Página 1 de 10
+          </span>
+          <span id="page-indicator-title" class="font-display text-xs sm:text-sm text-gold-200 truncate block" style="color: #F5E6C4;">
+            Capa • Euler & Maíra
+          </span>
+        </div>
+
+        <button id="btn-next" onclick="nextPage()"
+          class="min-w-[96px] sm:min-w-[112px] py-2 px-3 rounded-xl text-xs sm:text-sm bg-gradient-to-r from-gold-500 to-gold-400 active:scale-95 text-burgundy-950 font-bold shadow transition flex items-center justify-center gap-1.5 disabled:opacity-30 disabled:pointer-events-none">
+          <span>Próxima</span>
+          <i class="fa-solid fa-arrow-right text-xs"></i>
+        </button>
+      </div>
+
+      <!-- Barra de Capítulos Compacta com Rolagem Horizontal Suave -->
+      <div id="page-dots-nav" class="flex items-center justify-start sm:justify-center gap-1 overflow-x-auto no-scrollbar pt-1 border-t border-gold-400/15">
+        <!-- Preenchido via JS -->
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lightbox para Ampliar Qualquer Foto ao Tocar -->
+  <div id="lightbox-modal" onclick="closeLightbox()" class="hidden fixed inset-0 z-50 bg-black/92 backdrop-blur-md items-center justify-center p-3 sm:p-6">
+    <div class="relative max-w-lg w-full flex flex-col items-center" onclick="event.stopPropagation()">
+      <button onclick="closeLightbox()" aria-label="Fechar foto"
+        class="self-end mb-2.5 px-3.5 py-1.5 rounded-full bg-burgundy-900 text-gold-200 border border-gold-400/45 text-xs font-medium active:scale-95 transition flex items-center gap-1.5 shadow-lg">
+        <i class="fa-solid fa-xmark"></i>
+        <span>Fechar</span>
+      </button>
+      <div class="bg-[#fffdf9] p-2.5 sm:p-3.5 pb-5 rounded-md shadow-2xl border border-stone-200 w-full flex flex-col items-center">
+        <img id="lightbox-img" src="" alt="Foto ampliada" class="max-h-[68dvh] w-auto max-w-full object-contain rounded-sm" />
+        <p id="lightbox-caption" class="font-hand text-2xl sm:text-3xl text-stone-800 text-center mt-2.5 leading-tight px-2"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * DADOS DO ÁLBUM DE EULER & MAÍRA (2020 – 2026)
+     * Todas as 20 fotos carregadas diretamente da pasta relativa "fotos/"
+     * (fotos/01.jpg até fotos/20.jpg)
+     */
+    const START_DATE_ISO = '2020-12-12T20:00:00';
+
+    const ALBUM_CONTENT = {
+      cover: {
+        coupleTag: 'Edição Especial • Nossa História',
+        badge: 'Casamento, em breve 💍',
+        title: 'Nossa Caminhada',
+        subtitle: 'Euler & Maíra • Dezembro de 2020 — 2026',
+        description: 'Cada página guarda um pedaço do que construímos juntos: do início do namoro ao noivado, das conquistas de hoje ao altar que nos espera.',
+        photo: 'fotos/11.jpg',
+        photoCaption: 'Nosso Noivado • Janeiro de 2024'
+      },
+      p2020: {
+        year: 'Dezembro de 2020',
+        title: 'O Início do Nosso Namoro',
+        story: 'Em dezembro de 2020, demos o nosso primeiro grande passo e oficializamos o que o coração já sabia. Entre olhares cheios de carinho, selfies no espelho e conversas que pareciam não ter fim, nascia a parceria mais bonita das nossas vidas.',
+        photo1: 'fotos/01.jpg',
+        caption1: 'Primeiro registro juntos',
+        photo2: 'fotos/02.jpg',
+        caption2: 'No espelho, dezembro de 2020'
+      },
+      p2021: {
+        year: '2021',
+        title: 'De Mãos Dadas',
+        story: 'Nosso primeiro ano completo juntos foi feito de descobertas, natureza e cumplicidade. De mãos entrelaçadas, banho de cachoeira e tardes tranquilas sob as árvores, aprendemos que estar um com o outro é o nosso melhor refúgio.',
+        photo1: 'fotos/03.jpg',
+        caption1: 'Mãos dadas — "Meu Amor"',
+        photo2: 'fotos/04.jpg',
+        caption2: 'Na cachoeira',
+        photo3: 'fotos/05.jpg',
+        caption3: 'Sob as árvores'
+      },
+      p2022: {
+        year: '2022',
+        title: 'Cumplicidade e Sintonia',
+        story: 'Em 2022, nossa conexão ficou ainda mais evidente em cada detalhe. Dos abraços apertados em casa aos passeios leves no parque, construímos uma sintonia serena, verdadeira e cheia de afeto.',
+        noteTitle: 'Lembrete de 2022:',
+        noteText: 'Com você, até os dias mais simples viram minhas memórias favoritas. ♥',
+        photo1: 'fotos/06.jpg',
+        caption1: 'Lado a lado',
+        photo2: 'fotos/07.jpg',
+        caption2: 'Beijo junto ao lago'
+      },
+      p2023: {
+        year: '2023',
+        title: 'Vitórias e Horizonte',
+        story: 'Um ano marcado por celebrações e sonhos ganhando forma. Vibramos juntos na formatura, contemplamos horizontes azuis à beira da água e reafirmamos, dia após dia, o orgulho de caminhar lado a lado.',
+        photo1: 'fotos/08.jpg',
+        caption1: 'Formatura!',
+        photo2: 'fotos/09.jpg',
+        caption2: 'Horizonte azul',
+        photo3: 'fotos/10.jpg',
+        caption3: 'De preto, sintonia total',
+        highlight: 'Cada vitória sua sempre foi celebrada como nossa.'
+      },
+      p2024: {
+        year: 'Janeiro de 2024',
+        title: 'O Nosso Noivado',
+        badge: 'Noivos • Janeiro de 2024',
+        story: 'Em janeiro de 2024, demos um passo inesquecível rumo ao nosso para sempre: o nosso noivado! Um ano em que cada caminhada de mãos dadas e cada noite especial carregou o brilho das nossas alianças e a certeza de que é um privilégio viver essa vida ao seu lado.',
+        photoMain: 'fotos/11.jpg',
+        captionMain: 'Janeiro de 2024 • Nosso Noivado',
+        photo2: 'fotos/12.jpg',
+        caption2: 'É um privilégio ter você na minha vida',
+        photo3: 'fotos/13.jpg',
+        caption3: 'Uma noite inesquecível'
+      },
+      p2025: {
+        year: '2025',
+        title: 'Sorrisos Leves',
+        story: 'Com a paz de quem já sabe exatamente onde quer estar, vivemos 2025 com sorrisos soltos, dias de sol à beira do rio e do lago, e o coração cada vez mais preparado para os nossos próximos grandes passos.',
+        photo1: 'fotos/14.jpg',
+        caption1: 'À beira do rio',
+        photo2: 'fotos/15.jpg',
+        caption2: 'Sorrisos leves',
+        milestone: 'A felicidade mora na simplicidade de estarmos juntos.'
+      },
+      p2026: {
+        year: '2026',
+        title: 'O Ano de Conquistas',
+        story: '2026 ficará marcado como o nosso ano de grandes conquistas! Celebramos com euforia a aprovação na Britânica ("Me querem!"), a conquista sobre rodas, uma marca eterna na pele, jantares especiais de ramen e momentos de descanso merecido.',
+        photo1: 'fotos/20.jpg',
+        caption1: 'Aprovada na Britânica!',
+        photo2: 'fotos/19.jpg',
+        caption2: 'Conquista sobre rodas',
+        photo3: 'fotos/18.jpg',
+        caption3: 'Marca na pele',
+        photo4: 'fotos/17.jpg',
+        caption4: 'Jantar especial de ramen',
+        photo5: 'fotos/16.jpg',
+        caption5: 'Descanso merecido'
+      },
+      letter: {
+        title: 'Uma Carta Para Maíra',
+        subtitle: 'Toque no selo dourado para abrir',
+        salutation: 'Meu amor, Maíra,',
+        body: 'Quando olho para tudo o que vivemos desde dezembro de 2020 até este ano de 2026, meu coração transborda gratidão. Passamos por tantas fases lindas: as primeiras conversas, as tardes de sol, a emoção da formatura, o nosso "sim" no noivado em janeiro de 2024 e todas as conquistas incríveis que celebramos juntos em 2026.\n\nVocê é o meu melhor porto seguro, a minha maior torcida e o privilégio de todos os meus dias. E o mais bonito de tudo é saber que essa caminhada está apenas preparando o nosso próximo grande capítulo: o nosso casamento, que já está logo ali!',
+        signature: 'Com todo o meu amor, Euler ♥'
+      },
+      closing: {
+        subtitle: 'O Próximo Capítulo de Euler & Maíra',
+        title: 'Casamento, em breve...',
+        quote: '“De dezembro de 2020 até 2026, cada passo nos trouxe até aqui. Agora, o altar e uma vida inteira nos esperam.”',
+        footerNote: 'Euler & Maíra • 2020 – 2026 • Casamento, em breve',
+        photo1: 'fotos/01.jpg',
+        photo2: 'fotos/08.jpg',
+        photo3: 'fotos/11.jpg',
+        photo4: 'fotos/13.jpg'
+      }
+    };
+
+    const PAGE_META = [
+      { num: 1, short: 'Capa', title: 'Capa • Euler & Maíra' },
+      { num: 2, short: '2020', title: 'Dezembro de 2020 — Namoro' },
+      { num: 3, short: '2021', title: '2021 — De Mãos Dadas' },
+      { num: 4, short: '2022', title: '2022 — Cumplicidade' },
+      { num: 5, short: '2023', title: '2023 — Vitórias e Horizonte' },
+      { num: 6, short: '2024', title: 'Janeiro de 2024 — Noivado' },
+      { num: 7, short: '2025', title: '2025 — Sorrisos Leves' },
+      { num: 8, short: '2026', title: '2026 — Ano de Conquistas' },
+      { num: 9, short: 'Carta', title: 'Carta Para Maíra' },
+      { num: 10, short: 'Altar', title: 'Casamento, em breve...' },
+    ];
+
+    let currentPage = 0;
+    let isLetterOpen = false;
+    let particlesEnabled = true;
+
+    // Fallback SVG caso alguma imagem falte durante testes
+    function buildFallbackSvg(label) {
+      const clean = (label || 'Euler & Maíra').replace(/[&<>'"]/g, '');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="500" height="400" viewBox="0 0 500 400">
+        <rect width="500" height="400" fill="#3b101b"/>
+        <rect x="14" y="14" width="472" height="372" rx="10" fill="none" stroke="#d4af37" stroke-opacity="0.45" stroke-width="2"/>
+        <text x="250" y="190" text-anchor="middle" fill="#e6c989" font-family="Georgia, serif" font-size="20" font-style="italic">Euler & Maíra</text>
+        <text x="250" y="222" text-anchor="middle" fill="#f5e6c4" font-family="sans-serif" font-size="13" opacity="0.85">${clean}</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replace(/&/g, '&')
+        .replace(/</g, '<')
+        .replace(/>/g, '>');
+    }
+
+    // Polaroid responsiva com zoom ao tocar
+    function renderPolaroid({ src, caption, rotation = '-2deg', aspectClass = 'aspect-[4/3]', extraClass = '', highlightRing = false }) {
+      const fallbackUrl = buildFallbackSvg(caption);
+      const safeCapAttr = escapeHtml(caption || '').replace(/'/g, ''');
+      return `
+        <div onclick="openLightbox('${src}', '${safeCapAttr}')"
+          class="polaroid relative rounded-sm cursor-zoom-in ${highlightRing ? 'ring-2 ring-gold-400 shadow-xl' : ''} ${extraClass}"
+          style="transform: rotate(${rotation});">
+          <div class="relative overflow-hidden bg-stone-200 ${aspectClass} rounded-[2px]">
+            <img src="${src}" alt="${escapeHtml(caption || 'Euler & Maíra')}"
+              loading="lazy"
+              onerror="this.onerror=null;this.src='${fallbackUrl}';"
+              class="w-full h-full portrait-focus" />
+            <span class="absolute bottom-1.5 right-1.5 w-6 h-6 rounded-full bg-black/45 text-white/90 text-[10px] flex items-center justify-center backdrop-blur-[1px]">
+              <i class="fa-solid fa-magnifying-glass-plus"></i>
+            </span>
+          </div>
+          ${caption ? `
+            <p class="font-hand text-sm sm:text-lg text-stone-700 text-center mt-1.5 leading-tight px-0.5">
+              ${escapeHtml(caption)}
+            </p>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // Lightbox
+    function openLightbox(src, caption) {
+      const modal = document.getElementById('lightbox-modal');
+      const img = document.getElementById('lightbox-img');
+      const cap = document.getElementById('lightbox-caption');
+      img.onerror = function () {
+        this.onerror = null;
+        this.src = buildFallbackSvg(caption);
+      };
+      img.src = src;
+      cap.textContent = caption || 'Euler & Maíra';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    /**
+     * RENDERIZADOR DAS 10 PÁGINAS (100% RESPONSIVO PARA CELULAR)
+     */
+    function getPageHTML(index) {
+      switch (index) {
+        // PÁGINA 1: CAPA DO ÁLBUM
+        case 0: {
+          const d = ALBUM_CONTENT.cover;
+          const fallbackUrl = buildFallbackSvg(d.photoCaption);
+          return `
+            <div class="leather-cover w-full h-full p-3.5 sm:p-8 flex flex-col items-center justify-between text-center relative overflow-y-auto page-scroll">
+              <div class="book-spine-groove absolute top-0 bottom-0 left-0 w-4 sm:w-8 pointer-events-none"></div>
+
+              <div class="w-full flex-1 border border-gold-400/45 rounded-xl p-4 sm:p-6 flex flex-col items-center justify-between relative">
+                <span class="absolute top-2 left-2 w-3.5 h-3.5 border-t-2 border-l-2 border-gold-400/80"></span>
+                <span class="absolute top-2 right-2 w-3.5 h-3.5 border-t-2 border-r-2 border-gold-400/80"></span>
+                <span class="absolute bottom-2 left-2 w-3.5 h-3.5 border-b-2 border-l-2 border-gold-400/80"></span>
+                <span class="absolute bottom-2 right-2 w-3.5 h-3.5 border-b-2 border-r-2 border-gold-400/80"></span>
+
+                <div class="flex flex-col items-center gap-1.5">
+                  <span class="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-gold-300/85">
+                    ${escapeHtml(d.coupleTag)}
+                  </span>
+                  <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-gradient-to-r from-gold-600/35 via-gold-400/30 to-gold-600/35 border border-gold-400/65 shadow">
+                    <span class="font-serif italic text-xs sm:text-base text-gold-200 font-semibold">
+                      ${escapeHtml(d.badge)}
+                    </span>
+                  </div>
+                </div>
+
+                <div class="my-2 flex flex-col items-center max-w-md w-full">
+                  <h1 class="font-display text-2xl sm:text-4xl font-bold text-gold-200 tracking-wide drop-shadow">
+                    ${escapeHtml(d.title)}
+                  </h1>
+                  <p class="font-serif text-base sm:text-xl text-gold-300 font-semibold mt-0.5">
+                    ${escapeHtml(d.subtitle)}
+                  </p>
+
+                  <!-- Foto de Destaque (Noivado - fotos/11.jpg) -->
+                  <div onclick="openLightbox('${d.photo}', '${escapeHtml(d.photoCaption)}')"
+                    class="relative p-1.5 sm:p-2 bg-gradient-to-br from-gold-300 via-gold-500 to-gold-300 rounded-xl shadow-2xl my-3 w-44 sm:w-60 cursor-zoom-in active:scale-95 transition">
+                    <div class="relative aspect-square rounded-lg overflow-hidden bg-burgundy-950">
+                      <img src="${d.photo}" alt="Euler & Maíra"
+                        onerror="this.onerror=null;this.src='${fallbackUrl}';"
+                        class="w-full h-full portrait-focus" />
+                    </div>
+                  </div>
+
+                  <p class="font-serif italic text-xs sm:text-base leading-relaxed px-2"
+                    style="color: #FFF8EC; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);">
+                    ${escapeHtml(d.description)}
+                  </p>
+                </div>
+
+                <div>
+                  <button onclick="nextPage()"
+                    class="px-6 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-gold-400 via-gold-300 to-gold-400 active:scale-95 text-burgundy-950 font-display font-bold text-sm sm:text-base shadow-xl transition flex items-center gap-2">
+                    <span>Abrir Nosso Livro</span>
+                    <i class="fa-solid fa-book-open text-burgundy-900"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        // PÁGINA 2: DEZEMBRO DE 2020 — INÍCIO DO NAMORO
+        case 1: {
+          const d = ALBUM_CONTENT.p2020;
+          return `
+            <div class="paper-texture w-full h-full p-4 sm:p-7 flex flex-col justify-between overflow-y-auto page-scroll">
+              <div class="flex items-center justify-between border-b border-stone-300/80 pb-2.5 shrink-0">
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-burgundy-800 text-gold-200 font-display text-[10px] sm:text-xs tracking-widest font-bold mb-1">
+                    CAPÍTULO I • ${escapeHtml(d.year)}
+                  </span>
+                  <h2 class="font-display text-xl sm:text-3xl font-bold text-burgundy-900">
+                    ${escapeHtml(d.title)}
+                  </h2>
+                </div>
+                <span class="font-script text-2xl sm:text-4xl text-burgundy-700/35">2020</span>
+              </div>
+
+              <div class="my-3 flex flex-col gap-4">
+                <div class="grid grid-cols-2 gap-3 sm:gap-5 px-1 pt-2">
+                  <div class="relative">
+                    <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 -rotate-3"></div>
+                    ${renderPolaroid({
+                      src: d.photo1,
+                      caption: d.caption1,
+                      rotation: '-2.5deg',
+                      aspectClass: 'aspect-[3/4]'
+                    })}
+                  </div>
+                  <div class="relative mt-2 sm:mt-4">
+                    <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 rotate-3 bg-rose-300/50"></div>
+                    ${renderPolaroid({
+                      src: d.photo2,
+                      caption: d.caption2,
+                      rotation: '2.5deg',
+                      aspectClass: 'aspect-[3/4]'
+                    })}
+                  </div>
+                </div>
+
+                <div class="bg-white/70 border border-stone-200/90 rounded-xl p-3.5 sm:p-4 shadow-sm">
+                  <p class="text-xs sm:text-base text-stone-700 leading-relaxed">
+                    ${escapeHtml(d.story)}
+                  </p>
+                  <div class="mt-2.5 pt-2 border-t border-dashed border-stone-300 flex items-center justify-between text-[11px] sm:text-xs text-burgundy-800 font-semibold">
+                    <span>Início do Namoro</span>
+                    <span>♥ Dezembro de 2020</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] text-stone-500 pt-2 border-t border-stone-300/60 shrink-0">
+                <span class="italic font-serif">Euler & Maíra • 2020 – 2026</span>
+                <span class="font-semibold text-burgundy-900">Página 02</span>
+              </div>
+            </div>
+          `;
+        }
+
+        // PÁGINA 3: 2021 — DE MÃOS DADAS (3 Fotos)
+        case 2: {
+          const d = ALBUM_CONTENT.p2021;
+          return `
+            <div class="paper-texture w-full h-full p-4 sm:p-7 flex flex-col justify-between overflow-y-auto page-scroll">
+              <div class="flex items-center justify-between border-b border-stone-300/80 pb-2.5 shrink-0">
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-burgundy-800 text-gold-200 font-display text-[10px] sm:text-xs tracking-widest font-bold mb-1">
+                    CAPÍTULO II • ${escapeHtml(d.year)}
+                  </span>
+                  <h2 class="font-display text-xl sm:text-3xl font-bold text-burgundy-900">
+                    ${escapeHtml(d.title)}
+                  </h2>
+                </div>
+                <span class="font-script text-2xl sm:text-4xl text-burgundy-700/35">2021</span>
+              </div>
+
+              <div class="my-3 space-y-3.5">
+                <p class="text-xs sm:text-base text-stone-700 leading-relaxed bg-white/65 border border-stone-200/80 rounded-xl p-3 sm:p-4">
+                  ${escapeHtml(d.story)}
+                </p>
+
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 px-1 pt-1">
+                  <div class="relative">
+                    <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 -rotate-3"></div>
+                    ${renderPolaroid({
+                      src: d.photo1,
+                      caption: d.caption1,
+                      rotation: '-2deg',
+                      aspectClass: 'aspect-square'
+                    })}
+                  </div>
+                  <div class="relative">
+                    <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 rotate-2 bg-amber-200/75"></div>
+                    ${renderPolaroid({
+                      src: d.photo2,
+                      caption: d.caption2,
+                      rotation: '2deg',
+                      aspectClass: 'aspect-square'
+                    })}
+                  </div>
+                  <div class="col-span-2 sm:col-span-1 max-w-[200px] sm:max-w-none mx-auto w-full relative">
+                    <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 -rotate-1"></div>
+                    ${renderPolaroid({
+                      src: d.photo3,
+                      caption: d.caption3,
+                      rotation: '-1.5deg',
+                      aspectClass: 'aspect-square'
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] text-stone-500 pt-2 border-t border-stone-300/60 shrink-0">
+                <span class="italic font-serif">Euler & Maíra • 2020 – 2026</span>
+                <span class="font-semibold text-burgundy-900">Página 03</span>
+              </div>
+            </div>
+          `;
+        }
+
+        // PÁGINA 4: 2022 — CUMPLICIDADE E SINTONIA
+        case 3: {
+          const d = ALBUM_CONTENT.p2022;
+          return `
+            <div class="paper-texture w-full h-full p-4 sm:p-7 flex flex-col justify-between overflow-y-auto page-scroll">
+              <div class="flex items-center justify-between border-b border-stone-300/80 pb-2.5 shrink-0">
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-burgundy-800 text-gold-200 font-display text-[10px] sm:text-xs tracking-widest font-bold mb-1">
+                    CAPÍTULO III • ${escapeHtml(d.year)}
+                  </span>
+                  <h2 class="font-display text-xl sm:text-3xl font-bold text-burgundy-900">
+                    ${escapeHtml(d.title)}
+                  </h2>
+                </div>
+                <span class="font-script text-2xl sm:text-4xl text-burgundy-700/35">2022</span>
+              </div>
+
+              <div class="my-3 flex flex-col gap-4">
+                <div class="grid grid-cols-2 gap-3 sm:gap-5 px-1">
+                  ${renderPolaroid({
+                    src: d.photo1,
+                    caption: d.caption1,
+                    rotation: '-2deg',
+                    aspectClass: 'aspect-[3/4]'
+                  })}
+                  <div class="mt-2 sm:mt-4">
+                    ${renderPolaroid({
+                      src: d.photo2,
+                      caption: d.caption2,
+                      rotation: '2.5deg',
+                      aspectClass: 'aspect-[3/4]'
+                    })}
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+                  <p class="sm:col-span-7 text-xs sm:text-base text-stone-700 leading-relaxed bg-white/65 border border-stone-200 rounded-xl p-3.5">
+                    ${escapeHtml(d.story)}
+                  </p>
+                  <div class="sm:col-span-5 relative bg-[#fff6b3] border border-amber-300/80 p-3.5 rounded-sm shadow-md -rotate-1">
+                    <div class="washi-tape -top-2.5 left-1/2 -translate-x-1/2 rotate-2 bg-rose-300/60"></div>
+                    <p class="font-hand font-bold text-base sm:text-lg text-burgundy-900 mb-0.5">
+                      ${escapeHtml(d.noteTitle)}
+                    </p>
+                    <p class="font-hand text-lg sm:text-xl text-stone-800 leading-snug">
+                      ${escapeHtml(d.noteText)}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] text-stone-500 pt-2 border-t border-stone-300/60 shrink-0">
+                <span class="italic font-serif">Euler & Maíra • 2020 – 2026</span>
+                <span class="font-semibold text-burgundy-900">Página 04</span>
+              </div>
+            </div>
+          `;
+        }
+
+        // PÁGINA 5: 2023 — VITÓRIAS E HORIZONTE (3 Fotos)
+        case 4: {
+          const d = ALBUM_CONTENT.p2023;
+          return `
+            <div class="paper-texture w-full h-full p-4 sm:p-7 flex flex-col justify-between overflow-y-auto page-scroll">
+              <div class="flex items-center justify-between border-b border-stone-300/80 pb-2.5 shrink-0">
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-burgundy-800 text-gold-200 font-display text-[10px] sm:text-xs tracking-widest font-bold mb-1">
+                    CAPÍTULO IV • ${escapeHtml(d.year)}
+                  </span>
+                  <h2 class="font-display text-xl sm:text-3xl font-bold text-burgundy-900">
+                    ${escapeHtml(d.title)}
+                  </h2>
+                </div>
+                <span class="font-script text-2xl sm:text-4xl text-burgundy-700/35">2023</span>
+              </div>
+
+              <div class="my-3 space-y-3.5">
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 px-1 pt-1">
+                  <div class="relative">
+                    <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 -rotate-2"></div>
+                    ${renderPolaroid({
+                      src: d.photo1,
+                      caption: d.caption1,
+                      rotation: '-2deg',
+                      aspectClass: 'aspect-square'
+                    })}
+                  </div>
+                  <div class="relative">
+                    <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 rotate-2"></div>
+                    ${renderPolaroid({
+                      src: d.photo2,
+                      caption: d.caption2,
+                      rotation: '2deg',
+                      aspectClass: 'aspect-square'
+                    })}
+                  </div>
+                  <div class="col-span-2 sm:col-span-1 max-w-[200px] sm:max-w-none mx-auto w-full relative">
+                    <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 -rotate-1"></div>
+                    ${renderPolaroid({
+                      src: d.photo3,
+                      caption: d.caption3,
+                      rotation: '-1.5deg',
+                      aspectClass: 'aspect-square'
+                    })}
+                  </div>
+                </div>
+
+                <div class="bg-white/75 border border-stone-200 rounded-xl p-3.5 text-center shadow-sm">
+                  <p class="text-xs sm:text-base text-stone-700 leading-relaxed mb-2">
+                    ${escapeHtml(d.story)}
+                  </p>
+                  <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-burgundy-800/10 text-burgundy-900 font-serif italic font-semibold text-xs sm:text-sm">
+                    <i class="fa-solid fa-graduation-cap text-burgundy-700"></i>
+                    <span>${escapeHtml(d.highlight)}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] text-stone-500 pt-2 border-t border-stone-300/60 shrink-0">
+                <span class="italic font-serif">Euler & Maíra • 2020 – 2026</span>
+                <span class="font-semibold text-burgundy-900">Página 05</span>
+              </div>
+            </div>
+          `;
+        }
+
+        // PÁGINA 6: JANEIRO DE 2024 — O NOSSO NOIVADO (Destaque com selo dourado + 2 fotos)
+        case 5: {
+          const d = ALBUM_CONTENT.p2024;
+          return `
+            <div class="paper-texture w-full h-full p-4 sm:p-7 flex flex-col justify-between overflow-y-auto page-scroll">
+              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-stone-300/80 pb-2.5 shrink-0">
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-gradient-to-r from-burgundy-900 to-burgundy-700 text-gold-200 border border-gold-400/50 font-display text-[10px] sm:text-xs tracking-widest font-bold mb-1">
+                    MARCO ESPECIAL • ${escapeHtml(d.year)}
+                  </span>
+                  <h2 class="font-display text-xl sm:text-3xl font-bold text-burgundy-900">
+                    ${escapeHtml(d.title)}
+                  </h2>
+                </div>
+
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-gold-500 via-gold-400 to-gold-500 text-burgundy-950 font-display font-bold text-[11px] sm:text-xs shadow-md">
+                  <i class="fa-solid fa-ring"></i>
+                  <span>${escapeHtml(d.badge)}</span>
+                </div>
+              </div>
+
+              <div class="my-3 flex flex-col gap-3.5">
+                <!-- Destaque Principal: Foto do Noivado (fotos/11.jpg) -->
+                <div class="max-w-[230px] sm:max-w-[260px] mx-auto w-full relative pt-1">
+                  <div class="washi-tape -top-1.5 left-1/2 -translate-x-1/2 -rotate-2 bg-gold-300/85"></div>
+                  ${renderPolaroid({
+                    src: d.photoMain,
+                    caption: d.captionMain,
+                    rotation: '-1deg',
+                    aspectClass: 'aspect-square',
+                    highlightRing: true
+                  })}
+                </div>
+
+                <div class="bg-white/80 border-l-4 border-gold-500 p-3 sm:p-4 rounded-r-xl shadow-sm">
+                  <p class="text-xs sm:text-sm text-stone-700 leading-relaxed">
+                    ${escapeHtml(d.story)}
+                  </p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3 px-1">
+                  ${renderPolaroid({
+                    src: d.photo2,
+                    caption: d.caption2,
+                    rotation: '1.5deg',
+                    aspectClass: 'aspect-[4/3]'
+                  })}
+                  ${renderPolaroid({
+                    src: d.photo3,
+                    caption: d.caption3,
+                    rotation: '-1.5deg',
+                    aspectClass: 'aspect-[4/3]'
+                  })}
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] text-stone-500 pt-2 border-t border-stone-300/60 shrink-0">
+                <span class="italic font-serif">Euler & Maíra • Noivos desde Janeiro de 2024</span>
+                <span class="font-semibold text-burgundy-900">Página 06</span>
+              </div>
+            </div>
+          `;
+        }
+
+        // PÁGINA 7: 2025 — SORRISOS LEVES
+        case 6: {
+          const d = ALBUM_CONTENT.p2025;
+          return `
+            <div class="paper-texture w-full h-full p-4 sm:p-7 flex flex-col justify-between overflow-y-auto page-scroll">
+              <div class="flex items-center justify-between border-b border-stone-300/80 pb-2.5 shrink-0">
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-burgundy-800 text-gold-200 font-display text-[10px] sm:text-xs tracking-widest font-bold mb-1">
+                    CAPÍTULO VI • ${escapeHtml(d.year)}
+                  </span>
+                  <h2 class="font-display text-xl sm:text-3xl font-bold text-burgundy-900">
+                    ${escapeHtml(d.title)}
+                  </h2>
+                </div>
+                <span class="font-script text-2xl sm:text-4xl text-burgundy-700/35">2025</span>
+              </div>
+
+              <div class="my-3 flex flex-col gap-4">
+                <div class="grid grid-cols-2 gap-3 sm:gap-5 px-1 pt-1">
+                  <div class="relative">
+                    <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 -rotate-3"></div>
+                    ${renderPolaroid({
+                      src: d.photo1,
+                      caption: d.caption1,
+                      rotation: '-2deg',
+                      aspectClass: 'aspect-[3/4]'
+                    })}
+                  </div>
+                  <div class="relative mt-2 sm:mt-4">
+                    <div class="washi-tape -top-2 left-1/2 -translate-x-1/2 rotate-3"></div>
+                    ${renderPolaroid({
+                      src: d.photo2,
+                      caption: d.caption2,
+                      rotation: '2deg',
+                      aspectClass: 'aspect-[3/4]'
+                    })}
+                  </div>
+                </div>
+
+                <div class="space-y-2.5">
+                  <div class="bg-white/75 border-l-4 border-gold-500 p-3.5 rounded-r-xl shadow-sm">
+                    <p class="text-xs sm:text-base text-stone-700 leading-relaxed">
+                      ${escapeHtml(d.story)}
+                    </p>
+                  </div>
+                  <div class="flex items-center gap-2 bg-amber-100/80 border border-amber-300/80 rounded-xl px-3.5 py-2.5">
+                    <i class="fa-solid fa-sun text-gold-600 text-sm"></i>
+                    <p class="font-hand text-lg sm:text-xl text-burgundy-950 leading-tight">
+                      ${escapeHtml(d.milestone)}
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] text-stone-500 pt-2 border-t border-stone-300/60 shrink-0">
+                <span class="italic font-serif">Euler & Maíra • 2020 – 2026</span>
+                <span class="font-semibold text-burgundy-900">Página 07</span>
+              </div>
+            </div>
+          `;
+        }
+
+        // PÁGINA 8: 2026 — O ANO DE CONQUISTAS (Contador em tempo real + 5 Fotos)
+        case 7: {
+          const d = ALBUM_CONTENT.p2026;
+          return `
+            <div class="paper-texture w-full h-full p-4 sm:p-7 flex flex-col justify-between overflow-y-auto page-scroll">
+              <div class="flex items-center justify-between border-b border-stone-300/80 pb-2 shrink-0">
+                <div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full bg-gradient-to-r from-burgundy-800 to-burgundy-700 text-gold-200 font-display text-[10px] sm:text-xs tracking-widest font-bold mb-0.5">
+                    CAPÍTULO VII • ${escapeHtml(d.year)}
+                  </span>
+                  <h2 class="font-display text-xl sm:text-3xl font-bold text-burgundy-900">
+                    ${escapeHtml(d.title)}
+                  </h2>
+                </div>
+                <span class="font-script text-2xl sm:text-4xl text-gold-600/60">2026</span>
+              </div>
+
+              <!-- Contador em Tempo Real desde Dezembro de 2020 -->
+              <div class="bg-gradient-to-br from-burgundy-950 via-burgundy-900 to-burgundy-800 text-gold-100 rounded-xl p-2.5 sm:p-3.5 shadow-lg border border-gold-400/40 my-2.5 shrink-0">
+                <div class="flex items-center justify-between mb-1.5">
+                  <span class="text-[10px] sm:text-xs uppercase tracking-[0.16em] text-gold-300 font-semibold flex items-center gap-1.5">
+                    <i class="fa-regular fa-clock text-gold-400"></i>
+                    Caminhando juntos há:
+                  </span>
+                  <span class="text-[10px] text-gold-200/80">Desde Dez/2020</span>
+                </div>
+
+                <div class="grid grid-cols-5 gap-1.5 sm:gap-2 text-center">
+                  <div class="bg-black/30 border border-gold-400/25 rounded-lg py-1 px-1">
+                    <span id="cnt-years" class="font-display text-base sm:text-2xl font-bold text-gold-300 block">6</span>
+                    <span class="text-[9px] sm:text-[10px] uppercase tracking-wider text-gold-100/75">Anos</span>
+                  </div>
+                  <div class="bg-black/30 border border-gold-400/25 rounded-lg py-1 px-1">
+                    <span id="cnt-months" class="font-display text-base sm:text-2xl font-bold text-gold-300 block">0</span>
+                    <span class="text-[9px] sm:text-[10px] uppercase tracking-wider text-gold-100/75">Meses</span>
+                  </div>
+                  <div class="bg-black/30 border border-gold-400/25 rounded-lg py-1 px-1">
+                    <span id="cnt-days" class="font-display text-base sm:text-2xl font-bold text-gold-300 block">0</span>
+                    <span class="text-[9px] sm:text-[10px] uppercase tracking-wider text-gold-100/75">Dias</span>
+                  </div>
+                  <div class="bg-black/30 border border-gold-400/25 rounded-lg py-1 px-1">
+                    <span id="cnt-hours" class="font-display text-base sm:text-2xl font-bold text-gold-300 block">00</span>
+                    <span class="text-[9px] sm:text-[10px] uppercase tracking-wider text-gold-100/75">Horas</span>
+                  </div>
+                  <div class="bg-black/30 border border-gold-400/25 rounded-lg py-1 px-1">
+                    <span id="cnt-minutes" class="font-display text-base sm:text-2xl font-bold text-gold-300 block">00</span>
+                    <span class="text-[9px] sm:text-[10px] uppercase tracking-wider text-gold-100/75">Min</span>
+                  </div>
+                </div>
+              </div>
+
+              <p class="text-xs sm:text-sm text-stone-700 leading-relaxed mb-2.5">
+                ${escapeHtml(d.story)}
+              </p>
+
+              <!-- Galeria Responsiva com as 5 Conquistas de 2026 -->
+              <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3 px-0.5 pb-2">
+                ${renderPolaroid({
+                  src: d.photo1,
+                  caption: d.caption1,
+                  rotation: '-1.5deg',
+                  aspectClass: 'aspect-square',
+                  extraClass: '!p-1.5 !pb-4'
+                })}
+                ${renderPolaroid({
+                  src: d.photo2,
+                  caption: d.caption2,
+                  rotation: '1.5deg',
+                  aspectClass: 'aspect-square',
+                  extraClass: '!p-1.5 !pb-4'
+                })}
+                ${renderPolaroid({
+                  src: d.photo3,
+                  caption: d.caption3,
+                  rotation: '-1deg',
+                  aspectClass: 'aspect-square',
+                  extraClass: '!p-1.5 !pb-4'
+                })}
+                ${renderPolaroid({
+                  src: d.photo4,
+                  caption: d.caption4,
+                  rotation: '1.5deg',
+                  aspectClass: 'aspect-square',
+                  extraClass: '!p-1.5 !pb-4'
+                })}
+                <div class="col-span-2 sm:col-span-2 max-w-[190px] sm:max-w-[210px] mx-auto w-full">
+                  ${renderPolaroid({
+                    src: d.photo5,
+                    caption: d.caption5,
+                    rotation: '-1.5deg',
+                    aspectClass: 'aspect-square',
+                    extraClass: '!p-1.5 !pb-4'
+                  })}
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] text-stone-500 pt-2 border-t border-stone-300/60 shrink-0">
+                <span class="italic font-serif">Euler & Maíra • Ano de Conquistas</span>
+                <span class="font-semibold text-burgundy-900">Página 08</span>
+              </div>
+            </div>
+          `;
+        }
+
+        // PÁGINA 9: CARTA PARA MAÍRA (Envelope Lacrado Interativo)
+        case 8: {
+          const d = ALBUM_CONTENT.letter;
+          return `
+            <div class="paper-texture w-full h-full p-4 sm:p-7 flex flex-col justify-between overflow-y-auto page-scroll">
+              <div class="text-center border-b border-stone-300/80 pb-2.5 shrink-0">
+                <span class="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-burgundy-700 font-semibold">Para Guardar no Coração</span>
+                <h2 class="font-display text-xl sm:text-3xl font-bold text-burgundy-900 mt-0.5">
+                  ${escapeHtml(d.title)}
+                </h2>
+              </div>
+
+              <div class="flex-1 flex flex-col items-center justify-center my-3">
+                ${!isLetterOpen ? `
+                  <div onclick="openLetterEnvelope()"
+                    class="cursor-pointer w-full max-w-sm aspect-[16/10] bg-gradient-to-br from-[#efe3cf] to-[#decab0] rounded-xl border-2 border-gold-500/55 shadow-2xl relative overflow-hidden flex flex-col items-center justify-center active:scale-95 transition">
+                    <div class="absolute top-0 left-0 right-0 h-1/2 bg-gradient-to-b from-[#e4d3b8] to-[#d6c0a1] border-b border-stone-400/40"
+                      style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
+
+                    <div class="relative z-10 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-burgundy-700 via-burgundy-800 to-burgundy-950 border-4 border-gold-400/80 shadow-xl flex items-center justify-center text-gold-300">
+                      <i class="fa-solid fa-heart text-2xl sm:text-3xl animate-pulse"></i>
+                    </div>
+
+                    <p class="relative z-10 mt-3.5 font-hand text-xl sm:text-2xl text-burgundy-900 font-semibold px-3 text-center">
+                      ${escapeHtml(d.subtitle)}
+                    </p>
+                  </div>
+                ` : `
+                  <div class="w-full max-w-lg bg-[#fffdf8] border border-gold-400/60 rounded-xl p-4 sm:p-7 shadow-xl relative animate-[flipNextIn_0.4s_ease_forwards]">
+                    <button type="button" onclick="closeLetterEnvelope()"
+                      class="absolute top-2.5 right-2.5 text-[11px] text-stone-500 hover:text-burgundy-800 px-2 py-1 rounded-lg border border-stone-200 transition">
+                      <i class="fa-solid fa-envelope mr-1"></i> Fechar
+                    </button>
+
+                    <div class="flex items-center gap-1.5 text-burgundy-800/65 mb-2">
+                      <i class="fa-solid fa-feather-pointed text-xs"></i>
+                      <span class="text-[10px] uppercase tracking-widest">Dezembro 2020 — 2026</span>
+                    </div>
+
+                    <p class="font-script text-2xl sm:text-3xl text-burgundy-900 mb-2.5">
+                      ${escapeHtml(d.salutation)}
+                    </p>
+
+                    <p class="font-serif text-sm sm:text-lg text-stone-800 leading-relaxed whitespace-pre-line">
+                      ${escapeHtml(d.body)}
+                    </p>
+
+                    <div class="mt-5 pt-2.5 border-t border-dashed border-stone-300 text-right">
+                      <p class="font-script text-2xl sm:text-3xl text-burgundy-800">
+                        ${escapeHtml(d.signature)}
+                      </p>
+                    </div>
+                  </div>
+                `}
+              </div>
+
+              <div class="flex items-center justify-between text-[11px] text-stone-500 pt-2 border-t border-stone-300/60 shrink-0">
+                <span class="italic font-serif">Euler & Maíra • 2020 – 2026</span>
+                <span class="font-semibold text-burgundy-900">Página 09</span>
+              </div>
+            </div>
+          `;
+        }
+
+        // PÁGINA 10: ENCERRAMENTO — CASAMENTO, EM BREVE...
+        case 9: {
+          const d = ALBUM_CONTENT.closing;
+          return `
+            <div class="leather-cover w-full h-full p-3.5 sm:p-8 flex flex-col justify-between text-center relative overflow-y-auto page-scroll">
+              <div class="book-spine-groove absolute top-0 bottom-0 left-0 w-4 sm:w-8 pointer-events-none"></div>
+
+              <div class="w-full flex-1 border border-gold-400/45 rounded-xl p-4 sm:p-6 flex flex-col items-center justify-between relative">
+                <div class="mt-0.5">
+                  <span class="text-[10px] sm:text-xs uppercase tracking-[0.22em] text-gold-300/85 block mb-1">
+                    ${escapeHtml(d.subtitle)}
+                  </span>
+                  <h2 class="font-display text-2xl sm:text-4xl font-bold text-gold-200 flex items-center justify-center gap-2">
+                    <span>${escapeHtml(d.title)}</span>
+                    <i class="fa-solid fa-ring text-gold-400 text-lg sm:text-2xl"></i>
+                  </h2>
+                </div>
+
+                <!-- Mosaico Final de 4 Polaroids da Caminhada -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3.5 w-full max-w-xl my-3 px-1">
+                  ${renderPolaroid({ src: d.photo1, caption: '2020 • O Início', rotation: '-2.5deg', aspectClass: 'aspect-square', extraClass: '!pb-3' })}
+                  ${renderPolaroid({ src: d.photo2, caption: '2023 • Vitórias', rotation: '2deg', aspectClass: 'aspect-square', extraClass: '!pb-3' })}
+                  ${renderPolaroid({ src: d.photo3, caption: '2024 • Noivos', rotation: '-2deg', aspectClass: 'aspect-square', extraClass: '!pb-3' })}
+                  ${renderPolaroid({ src: d.photo4, caption: 'Em breve • Altar', rotation: '2.5deg', aspectClass: 'aspect-square', extraClass: '!pb-3' })}
+                </div>
+
+                <blockquote class="font-serif italic text-sm sm:text-xl max-w-lg mx-auto leading-relaxed px-2"
+                  style="color: #FFF8EC; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.65);">
+                  ${escapeHtml(d.quote)}
+                </blockquote>
+
+                <div class="mt-3">
+                  <button onclick="goToPage(0)"
+                    class="px-5 py-2.5 rounded-full bg-gold-400 active:scale-95 text-burgundy-950 font-display font-bold text-xs sm:text-sm shadow-lg transition inline-flex items-center gap-2">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span>Ler Novamente</span>
+                  </button>
+                </div>
+
+                <p class="text-[10px] sm:text-[11px] text-gold-300/75 tracking-widest uppercase mt-2">
+                  ${escapeHtml(d.footerNote)} • 10 / 10
+                </p>
+              </div>
+            </div>
+          `;
+        }
+      }
+    }
+
+    /**
+     * NAVEGAÇÃO ENTRE PÁGINAS COM ANIMAÇÃO
+     */
+    function renderPage(direction = null) {
+      const viewport = document.getElementById('page-viewport');
+
+      const applyNewContent = () => {
+        viewport.innerHTML = getPageHTML(currentPage);
+        updateNavigationUI();
+        if (currentPage === 7) {
+          updateLiveCounter();
+        }
+      };
+
+      if (!direction) {
+        applyNewContent();
+        return;
+      }
+
+      const outClass = direction === 'next' ? 'page-flip-next-out' : 'page-flip-prev-out';
+      const inClass = direction === 'next' ? 'page-flip-next-in' : 'page-flip-prev-in';
+
+      viewport.classList.remove('page-flip-next-out', 'page-flip-next-in', 'page-flip-prev-out', 'page-flip-prev-in');
+      viewport.classList.add(outClass);
+
+      setTimeout(() => {
+        applyNewContent();
+        viewport.classList.remove(outClass);
+        viewport.classList.add(inClass);
+        setTimeout(() => {
+          viewport.classList.remove(inClass);
+        }, 400);
+      }, 240);
+    }
+
+    function nextPage() {
+      if (currentPage < PAGE_META.length - 1) {
+        currentPage++;
+        renderPage('next');
+      }
+    }
+
+    function prevPage() {
+      if (currentPage > 0) {
+        currentPage--;
+        renderPage('prev');
+      }
+    }
+
+    function goToPage(index) {
+      if (index === currentPage || index < 0 || index >= PAGE_META.length) return;
+      const dir = index > currentPage ? 'next' : 'prev';
+      currentPage = index;
+      renderPage(dir);
+    }
+
+    function updateNavigationUI() {
+      const meta = PAGE_META[currentPage];
+      document.getElementById('page-indicator-badge').textContent = `Página ${meta.num} de ${PAGE_META.length}`;
+      const titleEl = document.getElementById('page-indicator-title');
+      titleEl.textContent = meta.title;
+      titleEl.style.color = '#F5E6C4';
+
+      const isFirst = currentPage === 0;
+      const isLast = currentPage === PAGE_META.length - 1;
+
+      document.getElementById('btn-prev').disabled = isFirst;
+      document.getElementById('btn-next').disabled = isLast;
+      document.getElementById('side-prev-btn').disabled = isFirst;
+      document.getElementById('side-next-btn').disabled = isLast;
+
+      const dotsContainer = document.getElementById('page-dots-nav');
+      dotsContainer.innerHTML = PAGE_META.map((p, idx) => {
+        const active = idx === currentPage;
+        return `
+          <button onclick="goToPage(${idx})" id="dot-btn-${idx}"
+            class="px-2.5 py-1 rounded-full text-[11px] font-medium whitespace-nowrap transition shrink-0 ${
+              active
+                ? 'bg-gold-400 text-burgundy-950 font-bold shadow'
+                : 'text-gold-200/75 active:bg-burgundy-800'
+            }">
+            ${p.short}
+          </button>
+        `;
+      }).join('');
+
+      const activePill = document.getElementById(`dot-btn-${currentPage}`);
+      if (activePill) {
+        activePill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+    }
+
+    /**
+     * ENVELOPE INTERATIVO (PÁGINA 9)
+     */
+    function openLetterEnvelope() {
+      isLetterOpen = true;
+      renderPage();
+    }
+
+    function closeLetterEnvelope() {
+      isLetterOpen = false;
+      renderPage();
+    }
+
+    /**
+     * CONTADOR EM TEMPO REAL DESDE DEZEMBRO DE 2020 (PÁGINA 8)
+     */
+    function updateLiveCounter() {
+      const yearsEl = document.getElementById('cnt-years');
+      if (!yearsEl) return;
+
+      const start = new Date(START_DATE_ISO);
+      const now = new Date();
+
+      if (isNaN(start.getTime()) || now < start) return;
+
+      let years = now.getFullYear() - start.getFullYear();
+      let months = now.getMonth() - start.getMonth();
+      let days = now.getDate() - start.getDate();
+      let hours = now.getHours() - start.getHours();
+      let minutes = now.getMinutes() - start.getMinutes();
+
+      if (minutes < 0) { minutes += 60; hours--; }
+      if (hours < 0) { hours += 24; days--; }
+      if (days < 0) {
+        const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+        days += prevMonth.getDate();
+        months--;
+      }
+      if (months < 0) { months += 12; years--; }
+
+      yearsEl.textContent = Math.max(0, years);
+      document.getElementById('cnt-months').textContent = Math.max(0, months);
+      document.getElementById('cnt-days').textContent = Math.max(0, days);
+      document.getElementById('cnt-hours').textContent = String(Math.max(0, hours)).padStart(2, '0');
+      document.getElementById('cnt-minutes').textContent = String(Math.max(0, minutes)).padStart(2, '0');
+    }
+
+    /**
+     * PARTÍCULAS SUAVES
+     */
+    function startParticles() {
+      const container = document.getElementById('particles-container');
+      const icons = ['♥', '✦', '❀'];
+
+      setInterval(() => {
+        if (!particlesEnabled) return;
+        const el = document.createElement('span');
+        el.className = 'floating-particle select-none';
+        el.textContent = icons[Math.floor(Math.random() * icons.length)];
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.fontSize = (10 + Math.random() * 11) + 'px';
+        el.style.color = Math.random() > 0.45 ? 'rgba(230, 201, 137, 0.42)' : 'rgba(244, 114, 140, 0.42)';
+        const duration = 9 + Math.random() * 7;
+        el.style.animationDuration = duration + 's';
+
+        container.appendChild(el);
+        setTimeout(() => el.remove(), duration * 1000);
+      }, 1500);
+    }
+
+    function toggleParticles() {
+      particlesEnabled = !particlesEnabled;
+      const btn = document.getElementById('btn-particles');
+      if (particlesEnabled) {
+        btn.classList.remove('opacity-45');
+      } else {
+        btn.classList.add('opacity-45');
+        document.getElementById('particles-container').innerHTML = '';
+      }
+    }
+
+    /**
+     * GESTOS DE SWIPE NO CELULAR E TECLADO
+     */
+    let touchStartX = 0;
+    let touchStartY = 0;
+    const bookContainer = document.getElementById('book-container');
+
+    bookContainer.addEventListener('touchstart', (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+      touchStartY = e.changedTouches[0].screenY;
+    }, { passive: true });
+
+    bookContainer.addEventListener('touchend', (e) => {
+      const diffX = touchStartX - e.changedTouches[0].screenX;
+      const diffY = touchStartY - e.changedTouches[0].screenY;
+      // Só vira a página se o movimento horizontal for claramente maior que a rolagem vertical
+      if (Math.abs(diffX) > 48 && Math.abs(diffX) > Math.abs(diffY) * 1.3) {
+        if (diffX > 0) nextPage();
+        else prevPage();
+      }
+    }, { passive: true });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+      if (e.key === 'ArrowRight') nextPage();
+      if (e.key === 'ArrowLeft') prevPage();
+    });
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderPage();
+      startParticles();
+      setInterval(updateLiveCounter, 10000);
+    });
+  </script>
+</body>
+</html>
